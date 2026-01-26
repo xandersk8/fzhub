@@ -144,7 +144,6 @@ a {
 
 table {
   min-width: 700px;
-  /* Force minimum width to enable scrolling on mobile */
 }
 
 /* Responsive Design */
@@ -173,15 +172,21 @@ table {
     gap: 1.5rem !important;
   }
 
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .mobile-stack {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+    gap: 1.5rem !important;
+  }
+
   /* Adjust register page grid */
   form {
     grid-template-columns: 1fr !important;
     gap: 1.5rem !important;
-  }
-
-  /* Sidebar fallback */
-  aside {
-    margin-top: 2rem;
   }
 
   /* Mobile Nav tweaks */

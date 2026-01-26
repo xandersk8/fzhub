@@ -80,11 +80,33 @@ export default function Navbar() {
                     )}
                 </div>
 
-                <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
                     {user ? (
-                        <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>{user.username}</span>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                            <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: 600 }} className="hide-mobile">
+                                {user.username.toUpperCase()}
+                            </span>
+                            <button
+                                onClick={() => {
+                                    localStorage.removeItem('token');
+                                    window.location.href = '/login';
+                                }}
+                                style={{
+                                    background: 'rgba(255,255,255,0.05)',
+                                    border: '1px solid var(--border)',
+                                    color: 'var(--text)',
+                                    padding: '0.4rem 0.8rem',
+                                    borderRadius: '4px',
+                                    cursor: 'pointer',
+                                    fontSize: '0.75rem',
+                                    fontWeight: 700
+                                }}
+                            >
+                                LOGOFF
+                            </button>
+                        </div>
                     ) : (
-                        <Link href="/login" className="btn-primary" style={{ fontSize: '0.9rem' }}>
+                        <Link href="/login" className="btn-primary" style={{ fontSize: '0.8rem', padding: '0.5rem 1.2rem' }}>
                             {t('nav_login')}
                         </Link>
                     )}

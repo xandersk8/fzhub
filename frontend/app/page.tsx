@@ -80,7 +80,7 @@ export default function Home() {
 
       {/* Real-time Stats Strip */}
       <div style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', padding: '2rem 0', marginTop: '-4rem', position: 'relative', zIndex: 5 }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '2rem' }}>
+        <div className="container mobile-stack" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '2rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div style={{ padding: '1rem', background: 'rgba(235, 30, 42, 0.1)', borderRadius: '8px' }}><Users color="var(--primary)" /></div>
             <div>
@@ -88,7 +88,7 @@ export default function Home() {
               <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', letterSpacing: '1px' }}>{t('home_drivers_online')}</div>
             </div>
           </div>
-          <div style={{ width: '1px', height: '40px', background: 'var(--border)' }}></div>
+          <div style={{ width: '1px', height: '40px', background: 'var(--border)' }} className="hide-mobile"></div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div style={{ padding: '1rem', background: 'rgba(45, 156, 219, 0.1)', borderRadius: '8px' }}><Zap color="var(--accent)" /></div>
             <div>
@@ -96,7 +96,7 @@ export default function Home() {
               <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', letterSpacing: '1px' }}>{t('home_records_verified')}</div>
             </div>
           </div>
-          <div style={{ width: '1px', height: '40px', background: 'var(--border)' }}></div>
+          <div style={{ width: '1px', height: '40px', background: 'var(--border)' }} className="hide-mobile"></div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div style={{ padding: '1rem', background: 'rgba(235, 30, 42, 0.1)', borderRadius: '8px' }}><Activity color="var(--primary)" /></div>
             <div>

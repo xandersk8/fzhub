@@ -229,6 +229,23 @@ def get_lap(lap_id: int, db: Session = Depends(database.get_db)):
         
     return lap
 
+@router.delete("/{lap_id}")
+def delete_my_lap(
+    lap_id: int, 
+    db: Session = Depends(database.get_db), 
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    lap = db.query(models.Lap).filter(models.Lap.id == lap_id).first()
+    if not lap:
+        raise HTTPException(status_code=404, detail="Lap not found")
+    
+    if lap.user_id != current_user.id and not current_user.is_admin:
+        raise HTTPException(status_code=403, detail="Not authorized to delete this lap")
+        
+    db.delete(lap)
+    db.commit()
+    return {"message": "Lap and all related data deleted"}
+
 @router.get("/highlights/", response_model=List[schemas.Lap])
 def get_highlights(db: Session = Depends(database.get_db)):
     return db.query(models.Lap).filter(models.Lap.is_highlighted == True).all()
