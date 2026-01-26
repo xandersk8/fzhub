@@ -3,10 +3,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 import os
 from .database import engine, Base
+from .seeder import seed_data
 from .routers import auth, laps, metadata, comments, stats, votes, admin
 
-# Create tables
+# Create tables and seed data on startup
 Base.metadata.create_all(bind=engine)
+seed_data()
 
 app = FastAPI(title="Forza Time Attack Hub API")
 
