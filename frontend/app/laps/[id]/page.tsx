@@ -149,7 +149,7 @@ export default function LapDetailPage() {
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '5rem' }}>
             {isAdmin && (
-                <div className="card glass" style={{ marginBottom: '1.5rem', borderColor: 'gold', display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                <div className="card glass mobile-stack" style={{ marginBottom: '1.5rem', borderColor: 'gold', display: 'flex', gap: '1rem', alignItems: 'center' }}>
                     <span style={{ color: 'gold', fontWeight: 700, fontSize: '0.8rem' }}>ADMIN TOOLS:</span>
                     <button onClick={handleToggleHighlight} className="btn-primary" style={{ background: lap.is_highlighted ? 'gold' : 'transparent', color: lap.is_highlighted ? 'black' : 'white', border: '1px solid gold', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                         <Star size={14} /> {lap.is_highlighted ? 'Remove Highlight' : 'Mark as Highlight'}
@@ -160,7 +160,7 @@ export default function LapDetailPage() {
                 </div>
             )}
 
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem', alignItems: 'start' }}>
+            <div className="grid-main" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem', alignItems: 'start' }}>
                 <div>
                     <div className="card glass" style={{ padding: '2rem', marginBottom: '2rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2rem' }}>
@@ -191,7 +191,7 @@ export default function LapDetailPage() {
                             </div>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', padding: '2rem 0', marginBottom: '2rem' }}>
+                        <div className="grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', padding: '2rem 0', marginBottom: '2rem' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                                 <Map size={24} color="var(--primary)" />
                                 <div>

@@ -236,7 +236,12 @@ export default function RegisterLapPage() {
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.75rem', fontWeight: 700 }}>{t('reg_label_screenshot')}</label>
                                     <div style={{ border: '2px dashed var(--border)', padding: '1rem', textAlign: 'center', borderRadius: '4px', background: 'rgba(255,255,255,0.02)' }}>
-                                        <input type="file" accept="image/*" onChange={(e) => setScreenshot(e.target.files ? e.target.files[0] : null)} />
+                                        <input
+                                            type="file"
+                                            accept="image/*"
+                                            capture="environment"
+                                            onChange={(e) => setScreenshot(e.target.files ? e.target.files[0] : null)}
+                                        />
                                         {screenshot && (
                                             <button
                                                 type="button"

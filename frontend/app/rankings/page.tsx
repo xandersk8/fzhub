@@ -102,7 +102,7 @@ export default function RankingsPage() {
                 </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '2rem', alignItems: 'end', marginBottom: '2rem' }}>
+            <div className="grid-main" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '2rem', alignItems: 'end', marginBottom: '2rem' }}>
                 <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                     <div>
                         <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>{t('rank_filter_game')}</label>
@@ -189,68 +189,70 @@ export default function RankingsPage() {
             </div>
 
             <div className="card glass" style={{ padding: 0, overflow: 'hidden', marginTop: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
-                    <thead>
-                        <tr style={{ background: 'var(--surface-alt)', borderBottom: '1px solid var(--border)' }}>
-                            <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{viewMode === 'global' ? t('rank_col_pos') : t('rank_col_date')}</th>
-                            <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_driver')}</th>
-                            <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_time')}</th>
-                            <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_car')}</th>
-                            <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_date')}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {loading ? (
-                            <tr><td colSpan={5} style={{ padding: '4rem', textAlign: 'center', color: 'var(--text-muted)' }}>Synchronizing telemetry...</td></tr>
-                        ) : viewMode === 'global' ? (
-                            filteredRankings.length === 0 ? (
-                                <tr><td colSpan={5} style={{ padding: '4rem', textAlign: 'center' }}>No records found.</td></tr>
-                            ) : filteredRankings.map((entry: any) => (
-                                <tr key={entry.lap_id} style={{ borderBottom: '1px solid var(--border)', background: entry.username === currentUser?.username ? 'rgba(255, 60, 60, 0.05)' : 'transparent' }}>
-                                    <td style={{ padding: '1.5rem', fontWeight: 700 }}>#{entry.rank}</td>
-                                    <td style={{ padding: '1.5rem' }}>
-                                        <Link href={`/profile/${entry.user_id}`} style={{ color: 'inherit', fontWeight: 600, textDecoration: 'none' }}>
-                                            {entry.username.toUpperCase()}
-                                        </Link>
-                                    </td>
-                                    <td style={{ padding: '1.5rem', color: 'var(--accent)', fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
-                                        <Link href={`/laps/${entry.lap_id}`} style={{ color: 'inherit', display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-                                            {entry.lap_time_str}
-                                            {entry.status === 'validated' && <CheckCircle size={16} color="#4caf50" />}
-                                            {(entry as any).video_url && <Youtube size={16} color="#ff0000" />}
-                                        </Link>
-                                    </td>
-                                    <td style={{ padding: '1.5rem' }}>
-                                        <div style={{ fontWeight: 600 }}>{entry.car_make} {entry.car_model}</div>
-                                        {selectedTrack === '0' && <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{entry.track_name}</div>}
-                                    </td>
-                                    <td style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{new Date(entry.date).toLocaleDateString()}</td>
-                                </tr>
-                            ))
-                        ) : (
-                            filteredHistory.length === 0 ? (
-                                <tr><td colSpan={5} style={{ padding: '4rem', textAlign: 'center' }}>No records found.</td></tr>
-                            ) : filteredHistory.map((lap: any) => (
-                                <tr key={lap.id} style={{ borderBottom: '1px solid var(--border)' }}>
-                                    <td style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{new Date(lap.date).toLocaleDateString()}</td>
-                                    <td style={{ padding: '1.5rem', fontWeight: 600 }}>{currentUser.username.toUpperCase()}</td>
-                                    <td style={{ padding: '1.5rem', color: 'var(--accent)', fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
-                                        <Link href={`/laps/${lap.id}`} style={{ color: 'inherit', display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-                                            {lap.lap_time_str}
-                                            {lap.status === 'validated' && <CheckCircle size={16} color="#4caf50" />}
-                                            {lap.video_url && <Youtube size={16} color="#ff0000" />}
-                                        </Link>
-                                    </td>
-                                    <td style={{ padding: '1.5rem' }}>
-                                        <div style={{ fontWeight: 600 }}>{lap.car.make} {lap.car.model}</div>
-                                        <div style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: 700 }}>{lap.track.name} • Class {lap.car_class.name}</div>
-                                    </td>
-                                    <td style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{new Date(lap.date).toLocaleTimeString()}</td>
-                                </tr>
-                            ))
-                        )}
-                    </tbody>
-                </table>
+                <div className="table-container">
+                    <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+                        <thead>
+                            <tr style={{ background: 'var(--surface-alt)', borderBottom: '1px solid var(--border)' }}>
+                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{viewMode === 'global' ? t('rank_col_pos') : t('rank_col_date')}</th>
+                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_driver')}</th>
+                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_time')}</th>
+                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_car')}</th>
+                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_date')}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {loading ? (
+                                <tr><td colSpan={5} style={{ padding: '4rem', textAlign: 'center', color: 'var(--text-muted)' }}>Synchronizing telemetry...</td></tr>
+                            ) : viewMode === 'global' ? (
+                                filteredRankings.length === 0 ? (
+                                    <tr><td colSpan={5} style={{ padding: '4rem', textAlign: 'center' }}>No records found.</td></tr>
+                                ) : filteredRankings.map((entry: any) => (
+                                    <tr key={entry.lap_id} style={{ borderBottom: '1px solid var(--border)', background: entry.username === currentUser?.username ? 'rgba(255, 60, 60, 0.05)' : 'transparent' }}>
+                                        <td style={{ padding: '1.5rem', fontWeight: 700 }}>#{entry.rank}</td>
+                                        <td style={{ padding: '1.5rem' }}>
+                                            <Link href={`/profile/${entry.user_id}`} style={{ color: 'inherit', fontWeight: 600, textDecoration: 'none' }}>
+                                                {entry.username.toUpperCase()}
+                                            </Link>
+                                        </td>
+                                        <td style={{ padding: '1.5rem', color: 'var(--accent)', fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
+                                            <Link href={`/laps/${entry.lap_id}`} style={{ color: 'inherit', display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
+                                                {entry.lap_time_str}
+                                                {entry.status === 'validated' && <CheckCircle size={16} color="#4caf50" />}
+                                                {(entry as any).video_url && <Youtube size={16} color="#ff0000" />}
+                                            </Link>
+                                        </td>
+                                        <td style={{ padding: '1.5rem' }}>
+                                            <div style={{ fontWeight: 600 }}>{entry.car_make} {entry.car_model}</div>
+                                            {selectedTrack === '0' && <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{entry.track_name}</div>}
+                                        </td>
+                                        <td style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{new Date(entry.date).toLocaleDateString()}</td>
+                                    </tr>
+                                ))
+                            ) : (
+                                filteredHistory.length === 0 ? (
+                                    <tr><td colSpan={5} style={{ padding: '4rem', textAlign: 'center' }}>No records found.</td></tr>
+                                ) : filteredHistory.map((lap: any) => (
+                                    <tr key={lap.id} style={{ borderBottom: '1px solid var(--border)' }}>
+                                        <td style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{new Date(lap.date).toLocaleDateString()}</td>
+                                        <td style={{ padding: '1.5rem', fontWeight: 600 }}>{currentUser.username.toUpperCase()}</td>
+                                        <td style={{ padding: '1.5rem', color: 'var(--accent)', fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
+                                            <Link href={`/laps/${lap.id}`} style={{ color: 'inherit', display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
+                                                {lap.lap_time_str}
+                                                {lap.status === 'validated' && <CheckCircle size={16} color="#4caf50" />}
+                                                {lap.video_url && <Youtube size={16} color="#ff0000" />}
+                                            </Link>
+                                        </td>
+                                        <td style={{ padding: '1.5rem' }}>
+                                            <div style={{ fontWeight: 600 }}>{lap.car.make} {lap.car.model}</div>
+                                            <div style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: 700 }}>{lap.track.name} • Class {lap.car_class.name}</div>
+                                        </td>
+                                        <td style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{new Date(lap.date).toLocaleTimeString()}</td>
+                                    </tr>
+                                ))
+                            )}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     );
