@@ -32,13 +32,13 @@ Siga estes passos na ordem exata para colocar o sistema no ar.
 2.  Clique em **New + > Web Service**.
 3.  Conecte seu GitHub e selecione o repositório `fzhub`.
 4.  **Configurações Importantes:**
-    *   **Root Directory:** `backend`
-    *   **Runtime:** `Docker` (Isso é crucial para o OCR funcionar!)
+    *   **Root Directory:** Deixe em BRANCO (raiz do projeto).
+    *   **Runtime:** `Docker` (O Render detectará o arquivo `Dockerfile` na raiz automaticamente).
 5.  Clique em **Advanced** e adicione as **Environment Variables**:
     *   `DATABASE_URL`: (O link que você copiou do Supabase)
     *   `SECRET_KEY`: (Crie uma senha aleatória qualquer)
-    *   `ALLOWED_ORIGINS`: `https://seu-site.vercel.app` (Você atualizará isso depois)
-6.  Clique em **Create Web Service**. Copie a URL gerada (ex: `https://fzhub.onrender.com`).
+    *   `ALLOWED_ORIGINS`: `https://seu-site.vercel.app` (Atualize com o link da Vercel depois)
+6.  Clique em **Create Web Service**.
 
 ---
 
