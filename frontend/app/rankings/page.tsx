@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { CheckCircle, Search, Map as MapIcon, Youtube } from 'lucide-react';
 import Link from 'next/link';
 import { useLanguage } from '@/components/LanguageContext';
+import { API_URL } from '@/lib/api';
 
 export default function RankingsPage() {
     const { t } = useLanguage();
@@ -22,8 +23,8 @@ export default function RankingsPage() {
     useEffect(() => {
         async function init() {
             const [gRes, cRes] = await Promise.all([
-                fetch('http://localhost:8000/metadata/games'),
-                fetch('http://localhost:8000/metadata/classes')
+                fetch(`${API_URL}/metadata/games`),
+                fetch(`${API_URL}/metadata/classes`)
             ]);
             if (gRes.ok && cRes.ok) {
                 const gamesData = await gRes.json();
@@ -33,7 +34,7 @@ export default function RankingsPage() {
             }
             const token = localStorage.getItem('token');
             if (token) {
-                const uRes = await fetch('http://localhost:8000/auth/me', { headers: { 'Authorization': `Bearer ${token}` } });
+                const uRes = await fetch(`${API_URL}/auth/me`, { headers: { 'Authorization': `Bearer ${token}` } });
                 if (uRes.ok) setCurrentUser(await uRes.json());
             }
         }
@@ -43,7 +44,7 @@ export default function RankingsPage() {
     useEffect(() => {
         if (!selectedGame) return;
         async function loadTracks() {
-            const res = await fetch(`http://localhost:8000/metadata/tracks?game_id=${selectedGame}`);
+            const res = await fetch(`${API_URL}/metadata/tracks?game_id=${selectedGame}`);
             if (res.ok) {
                 const tracksData = await res.json();
                 setTracks(tracksData);
@@ -57,7 +58,7 @@ export default function RankingsPage() {
             setLoading(true);
             try {
                 // Global Rankings
-                let rankUrl = `http://localhost:8000/laps/rankings?track_id=${selectedTrack}&game_id=${selectedGame}`;
+                let rankUrl = `${API_URL}/laps/rankings?track_id=${selectedTrack}&game_id=${selectedGame}`;
                 if (selectedClass) rankUrl += `&class_id=${selectedClass}`;
 
                 const rankRes = await fetch(rankUrl);
@@ -65,7 +66,7 @@ export default function RankingsPage() {
 
                 // My History
                 if (currentUser) {
-                    let histUrl = `http://localhost:8000/laps/?user_id=${currentUser.id}&game_id=${selectedGame}`;
+                    let histUrl = `${API_URL}/laps/?user_id=${currentUser.id}&game_id=${selectedGame}`;
                     if (selectedTrack !== '0') histUrl += `&track_id=${selectedTrack}`;
                     if (selectedClass) histUrl += `&class_id=${selectedClass}`;
                     const histRes = await fetch(histUrl);
@@ -154,7 +155,7 @@ export default function RankingsPage() {
                     {selectedTrack !== '0' && currentTrack?.image_url ? (
                         <div style={{
                             width: '100%', height: '140px', borderRadius: '8px', overflow: 'hidden', border: '2px solid var(--border)',
-                            background: `url(http://localhost:8000${currentTrack.image_url}) center/cover`,
+                            background: `url(${API_URL}${currentTrack.image_url}) center/cover`,
                             position: 'relative'
                         }}>
                             <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '0.5rem 1rem', background: 'linear-gradient(transparent, rgba(0,0,0,0.8))', color: 'white', fontSize: '0.75rem', fontWeight: 700 }}>

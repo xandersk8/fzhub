@@ -20,7 +20,7 @@ export default function LapDetailPage() {
 
     const loadLap = async () => {
         try {
-            const res = await fetch(`http://localhost:8000/laps/${id}`);
+            const res = await fetch(`${API_URL}/laps/${id}`);
             if (res.ok) {
                 setLap(await res.json());
             } else {

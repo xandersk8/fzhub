@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Trophy, Users, Zap, Clock, ChevronRight, Activity, Map, Star } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
+import { API_URL } from '@/lib/api';
 
 export default function Home() {
   const { t } = useLanguage();
@@ -15,9 +16,9 @@ export default function Home() {
     async function fetchData() {
       try {
         const [statsRes, lapsRes, highlightsRes] = await Promise.all([
-          fetch('http://localhost:8000/stats/global'),
-          fetch('http://localhost:8000/laps/?limit=6'),
-          fetch('http://localhost:8000/laps/highlights/')
+          fetch(`${API_URL}/stats/global`),
+          fetch(`${API_URL}/laps/?limit=6`),
+          fetch(`${API_URL}/laps/highlights/`)
         ]);
 
         if (statsRes.ok) setStats(await statsRes.json());
