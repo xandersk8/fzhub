@@ -1,0 +1,26 @@
+{
+    "name": "FZHub - Forza Telemetry Hub",
+    "short_name": "FZHub",
+    "description": "O hub definitivo para pilotos de Forza. Compartilhe tempos, valide proezas e acompanhe rankings.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0a0a0b",
+    "theme_color": "#f02d34",
+    "icons": [
+        {
+            "src": "/favicon.ico",
+            "sizes": "64x64 32x32 24x24 16x16",
+            "type": "image/x-icon"
+        },
+        {
+            "src": "https://raw.githubusercontent.com/lucide-react/lucide/main/icons/trophy.svg",
+            "sizes": "192x192",
+            "type": "image/svg+xml"
+        },
+        {
+            "src": "https://raw.githubusercontent.com/lucide-react/lucide/main/icons/trophy.svg",
+            "sizes": "512x512",
+            "type": "image/svg+xml"
+        }
+    ]
+}

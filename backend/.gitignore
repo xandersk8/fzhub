@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+fzhub.db
+
+# Static uploads (keep directory, ignore files)
+static/laps/*
+static/avatars/*
+static/tracks/*
+!static/laps/.gitkeep
+!static/avatars/.gitkeep
+!static/tracks/.gitkeep

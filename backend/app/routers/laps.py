@@ -1,0 +1,234 @@
+from fastapi import APIRouter, Depends, HTTPException, status, File, UploadFile
+from sqlalchemy.orm import Session
+from typing import List, Optional
+import os
+from .. import database, models, schemas, auth
+
+router = APIRouter()
+
+@router.post("/screenshot")
+async def upload_screenshot(
+    file: UploadFile = File(...),
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    import uuid
+    file_ext = file.filename.split(".")[-1]
+    file_name = f"{uuid.uuid4()}.{file_ext}"
+    file_path = f"static/laps/{file_name}"
+    
+    # Ensure directory exists
+    os.makedirs(os.path.dirname(file_path), exist_ok=True)
+    
+    with open(file_path, "wb") as f:
+        content = await file.read()
+        f.write(content)
+        
+    return {"url": f"/static/laps/{file_name}"}
+
+@router.post("/ocr")
+async def extract_lap_time(
+    file: UploadFile = File(...),
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    from PIL import Image
+    import pytesseract
+    import io
+    import re
+    
+    # Common Tesseract paths on Windows
+    possible_paths = [
+        r'C:\Program Files\Tesseract-OCR\tesseract.exe',
+        r'C:\Program Files (x86)\Tesseract-OCR\tesseract.exe',
+        os.path.expanduser(r'~\AppData\Local\Tesseract-OCR\tesseract.exe')
+    ]
+    
+    found_tesseract = False
+    for path in possible_paths:
+        if os.path.exists(path):
+            pytesseract.pytesseract.tesseract_cmd = path
+            found_tesseract = True
+            break
+
+    try:
+        if not found_tesseract:
+            import subprocess
+            try:
+                # On Linux/Render, it's usually just 'tesseract' in the PATH
+                subprocess.run(['tesseract', '--version'], capture_output=True)
+                pytesseract.pytesseract.tesseract_cmd = 'tesseract'
+                found_tesseract = True
+            except: pass
+
+        if not found_tesseract:
+            return {"success": False, "error": "Tesseract não encontrado."}
+
+        content = await file.read()
+        image = Image.open(io.BytesIO(content))
+        text = pytesseract.image_to_string(image)
+        lines = text.split('\n')
+        print(f"DEBUG OCR RAW: {text}")
+
+        result_data = {
+            "success": True,
+            "min": "0", "sec": "00", "ms": "000",
+            "car_name": None,
+            "class_letter": None,
+            "notes": ""
+        }
+
+        # 1. Look for Lap Time (M:SS.ms)
+        time_match = re.search(r'(\d{1,2})[:;](\d{2})[.,](\d{3})', text) # Use [:;] as OCR sometimes misreads : as ;
+        if time_match:
+            result_data["min"] = time_match.group(1)
+            result_data["sec"] = time_match.group(2)
+            result_data["ms"] = time_match.group(3)
+
+        # 2. Look for Class (F, E, D, C, B, A, S, R3, R2, R1)
+        # Looking for FM4 style: [A] 598
+        class_match = re.search(r'\b([A-S]|R[1-3])\s?\d{2,3}\b', text)
+        if class_match:
+            result_data["class_letter"] = class_match.group(1)
+
+        # 3. Look for Car Name on the same line as "User" or the Time
+        for line in lines:
+            line_clean = line.strip()
+            if not line_clean: continue
+            
+            # If the user row is found (User or the exact time)
+            if "User" in line_clean or (time_match and time_match.group(0) in line_clean):
+                # FM4 Leaderboard order: Rank | Driver | Class | Car | Best Lap | Total
+                # Example: 1st | User | A 598 | Ferrari F430 | 01:27.202
+                
+                # Cleanup the line to find car
+                temp = line_clean
+                temp = re.sub(r'(\d{1,2})[:;](\d{2})[.,](\d{3})', '', temp) # remove time
+                temp = re.sub(r'\b([A-S]|R[1-3])\s?\d{2,3}\b', '', temp) # remove class/PI
+                temp = re.sub(r'Rank|Driver|Class|Car|Best Lap|Total', '', temp, flags=re.I) # remove headers
+                temp = re.sub(r'1st|2nd|3rd|\d+th|User', '', temp, flags=re.I) # remove rank/pos
+                temp = re.sub(r'[|:;]', ' ', temp) # remove separators
+                
+                car_candidate = temp.strip()
+                if len(car_candidate) > 2:
+                    result_data["car_name"] = car_candidate
+                    break
+
+        return result_data
+    except Exception as e:
+        return {"success": False, "error": str(e)}
+
+@router.post("/", response_model=schemas.Lap)
+def create_lap(
+    lap: schemas.LapCreate, 
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    # Verify if track, car, and class exist
+    track = db.query(models.Track).filter(models.Track.id == lap.track_id).first()
+    if not track:
+        raise HTTPException(status_code=404, detail="Track not found")
+    
+    car = db.query(models.Car).filter(models.Car.id == lap.car_id).first()
+    if not car:
+        raise HTTPException(status_code=404, detail="Car not found")
+
+    car_class = db.query(models.CarClass).filter(models.CarClass.id == lap.class_id).first()
+    if not car_class:
+        raise HTTPException(status_code=404, detail="Car class not found")
+
+    db_lap = models.Lap(
+        **lap.dict(),
+        user_id=current_user.id,
+        status="pending"
+    )
+    db.add(db_lap)
+    db.commit()
+    db.refresh(db_lap)
+    return db_lap
+
+@router.get("/", response_model=List[schemas.Lap])
+def get_laps(
+    track_id: Optional[int] = None,
+    game_id: Optional[int] = None,
+    car_id: Optional[int] = None,
+    class_id: Optional[int] = None,
+    user_id: Optional[int] = None,
+    limit: int = 100,
+    db: Session = Depends(database.get_db)
+):
+    query = db.query(models.Lap)
+    if track_id:
+        query = query.filter(models.Lap.track_id == track_id)
+    if game_id:
+        query = query.join(models.Track).filter(models.Track.game_id == game_id)
+    if car_id:
+        query = query.filter(models.Lap.car_id == car_id)
+    if class_id:
+        query = query.filter(models.Lap.class_id == class_id)
+    if user_id:
+        query = query.filter(models.Lap.user_id == user_id)
+    
+    return query.order_by(models.Lap.created_at.desc()).limit(limit).all()
+
+@router.get("/rankings", response_model=List[schemas.RankingEntry])
+def get_rankings(
+    track_id: Optional[int] = 0,
+    game_id: Optional[int] = None,
+    class_id: Optional[int] = None,
+    db: Session = Depends(database.get_db)
+):
+    # If the user wants "everything", we don't group by min_time.
+    # We just fetch all validated laps for that track/game combination.
+    query = db.query(models.Lap, models.User.username).join(models.User, models.Lap.user_id == models.User.id)
+    
+    if track_id and track_id > 0:
+        query = query.filter(models.Lap.track_id == track_id)
+    elif game_id:
+        # If "All Tracks" is selected, filter by Game
+        query = query.join(models.Track).filter(models.Track.game_id == game_id)
+    
+    if class_id:
+        query = query.filter(models.Lap.class_id == class_id)
+        
+    results = query.order_by(models.Lap.lap_time.asc()).limit(200).all()
+    
+    rankings = []
+    for idx, (lap, username) in enumerate(results):
+        rankings.append(schemas.RankingEntry(
+            rank=idx + 1,
+            lap_id=lap.id,
+            user_id=lap.user_id,
+            username=username,
+            lap_time=lap.lap_time,
+            lap_time_str=lap.lap_time_str,
+            car_make=lap.car.make,
+            car_model=lap.car.model,
+            track_name=lap.track.name,
+            track_layout=lap.track.layout,
+            video_url=lap.video_url,
+            status=lap.status,
+            date=lap.date
+        ))
+        
+    return rankings
+
+@router.get("/{lap_id}", response_model=schemas.Lap)
+def get_lap(lap_id: int, db: Session = Depends(database.get_db)):
+    lap = db.query(models.Lap).filter(models.Lap.id == lap_id).first()
+    if not lap:
+        raise HTTPException(status_code=404, detail="Lap not found")
+    
+    # Calculate counts
+    lap.upvotes_count = db.query(models.Vote).filter(models.Vote.lap_id == lap_id, models.Vote.vote_type == "upvote").count()
+    lap.reports_count = db.query(models.Vote).filter(models.Vote.lap_id == lap_id, models.Vote.vote_type == "report").count()
+
+    # Manually attach usernames to comments
+    for comment in lap.comments:
+        comment.username = comment.user.username
+        
+    return lap
+
+@router.get("/highlights/", response_model=List[schemas.Lap])
+def get_highlights(db: Session = Depends(database.get_db)):
+    return db.query(models.Lap).filter(models.Lap.is_highlighted == True).all()

@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap');
+
+:root {
+  --background: #0a0a0b;
+  --surface: #121214;
+  --surface-alt: #1a1a1d;
+  --primary: #f02d34;
+  /* Forza Red */
+  --primary-glow: rgba(240, 45, 52, 0.4);
+  --secondary: #ff8c00;
+  /* Orange */
+  --text: #e1e1e6;
+  --text-muted: #8d8d99;
+  --accent: #00f2ff;
+  /* Neon cyan */
+  --border: #29292e;
+
+  --font-main: 'Inter', sans-serif;
+  --font-racing: 'Rajdhani', sans-serif;
+  --font-display: 'Orbitron', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+  padding-top: 70px;
+  /* Space for fixed navbar */
+}
+
+h1,
+h2,
+h3,
+h4,
+.racing-text {
+  font-family: var(--font-racing);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.display-text {
+  font-family: var(--font-display);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Global Layout Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.glass {
+  background: rgba(18, 18, 20, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 20px var(--primary-glow);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  font-family: var(--font-racing);
+  font-weight: 700;
+  cursor: pointer;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #ff3c44;
+  transform: scale(1.05);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--primary);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  h1 {
+    font-size: 2rem !important;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .grid-main {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Adjust register page grid */
+  form {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Sidebar fallback */
+  aside {
+    margin-top: 2rem;
+  }
+}
