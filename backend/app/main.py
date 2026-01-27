@@ -7,12 +7,16 @@ from .seeder import seed_data
 from .migrate import migrate
 from .routers import auth, laps, metadata, comments, stats, votes, admin, notifications, activities, garage, events
 
-# Create tables and run migrations on startup
-Base.metadata.create_all(bind=engine)
-migrate()
-seed_data()
-
 app = FastAPI(title="Forza Time Attack Hub API")
+
+# Setup database and migrations on startup
+@app.on_event("startup")
+def startup_event():
+    print("🎬 App starting up...")
+    Base.metadata.create_all(bind=engine)
+    migrate()
+    seed_data()
+    print("✅ Database is ready.")
 
 # Configure CORS
 origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
