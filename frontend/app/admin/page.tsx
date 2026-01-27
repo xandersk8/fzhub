@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { fetchWithAuth } from '@/lib/api';
 import toast from 'react-hot-toast';
-import { Users, MessageSquare, Trophy, Trash2, CheckCircle, XCircle, AlertCircle, Map, Lock } from 'lucide-react';
+import { Users, MessageSquare, Trophy, Trash2, CheckCircle, XCircle, AlertCircle, Map, Lock, Calendar } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminDashboard() {
@@ -61,6 +61,13 @@ export default function AdminDashboard() {
                     className="glow-hover"
                 >
                     <Map size={18} /> TRACK MAPS
+                </Link>
+                <Link
+                    href="/admin/events"
+                    style={{ padding: '0.75rem 2rem', border: '1px solid var(--border)', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'inherit', textDecoration: 'none', fontFamily: 'var(--font-racing)', fontWeight: 700 }}
+                    className="glow-hover"
+                >
+                    <Calendar size={18} /> SEASON EVENTS
                 </Link>
             </div>
 

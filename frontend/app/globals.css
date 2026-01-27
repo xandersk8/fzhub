@@ -199,4 +199,8 @@ table {
   nav a {
     font-size: 0.85rem !important;
   }
+
+  .show-mobile-flex {
+    display: flex !important;
+  }
 }
