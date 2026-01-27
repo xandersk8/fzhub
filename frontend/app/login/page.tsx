@@ -4,32 +4,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { API_URL, fetchWithAuth } from '@/lib/api';
 import toast from 'react-hot-toast';
-import { Fingerprint } from 'lucide-react';
-
 export default function LoginPage() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
-    const [hasBiometrics, setHasBiometrics] = useState(false);
     const router = useRouter();
-
-    React.useEffect(() => {
-        if (localStorage.getItem('biometrics_enabled')) {
-            setHasBiometrics(true);
-        }
-    }, []);
-
-    const handleBiometricLogin = async () => {
-        // Mock biometric successful login
-        // In a real app, this would use WebAuthn and a backend token
-        const token = localStorage.getItem('token');
-        if (token) {
-            toast.success("Login biométrico realizado!");
-            router.push('/profile');
-        } else {
-            toast.error("Por favor, faça login com senha primeiro uma vez.");
-        }
-    };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -125,21 +104,6 @@ export default function LoginPage() {
                     <button type="submit" className="btn-primary" style={{ width: '100%', padding: '1rem' }}>
                         ENTER HUB
                     </button>
-
-                    {hasBiometrics && (
-                        <button
-                            type="button"
-                            onClick={handleBiometricLogin}
-                            style={{
-                                width: '100%', marginTop: '1rem', padding: '1rem', background: 'transparent',
-                                border: '1px solid var(--accent)', color: 'var(--accent)', cursor: 'pointer',
-                                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
-                                borderRadius: '4px', fontWeight: 600
-                            }}
-                        >
-                            <Fingerprint size={18} /> ACESSO BIOMÉTRICO
-                        </button>
-                    )}
                 </form>
 
                 <div style={{ marginTop: '2rem', textAlign: 'center', fontSize: '0.9rem' }}>

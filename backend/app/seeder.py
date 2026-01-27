@@ -53,34 +53,38 @@ def seed_data():
         if not db.query(models.CarClass).filter(models.CarClass.name == class_name).first():
             db.add(models.CarClass(name=class_name))
     
-    # Add Tracks for FM4 with local images
+    # Add Tracks for FM4
     fm4_tracks = [
-        ("Suzuka Circuit", "Full Circuit", "/static/tracks/suzuka.png"),
-        ("Nürburgring Nordschleife", "Full Circuit", "/static/tracks/nurburgring.png"),
-        ("Mazda Raceway Laguna Seca", "Full Circuit", "/static/tracks/laguna_seca.png"),
-        ("Tsukuba Circuit", "Full Circuit", "/static/tracks/tsukuba.png"),
-        ("Mugello Circuit", "Full Circuit", "/static/tracks/mugello.png"),
-        ("Mount Panorama Circuit", "Bathurst", "/static/tracks/bathurst.png"),
-        ("Silverstone Circuit", "Grand Prix Circuit", None),
-        ("Circuit de la Sarthe", "Full Circuit", None),
-        ("Hockenheimring", "Full Circuit", None),
-        ("Road Atlanta", "Full Circuit", None),
-        ("Maple Valley Raceway", "Full Circuit", None),
-        ("Bernese Alps", "Festival Circuit", None),
-        ("Camino Viejo de Montserrat", "Full Circuit", None),
-        ("Iberian International Circuit", "Full Circuit", None),
-        ("Ladera Test Track", "Full Circuit", None),
-        ("Infineon Raceway", "Full Circuit", None),
-        ("Sebring International Raceway", "Full Circuit", None),
+        ("Suzuka Circuit", "Full Circuit"),
+        ("Nürburgring Nordschleife", "Full Circuit"),
+        ("Mazda Raceway Laguna Seca", "Full Circuit"),
+        ("Tsukuba Circuit", "Full Circuit"),
+        ("Mugello Circuit", "Full Circuit"),
+        ("Mount Panorama Circuit", "Bathurst"),
+        ("Silverstone Circuit", "Grand Prix Circuit"),
+        ("Circuit de la Sarthe", "Full Circuit"),
+        ("Hockenheimring", "Full Circuit"),
+        ("Road Atlanta", "Full Circuit"),
+        ("Maple Valley Raceway", "Full Circuit"),
+        ("Bernese Alps", "Festival Circuit"),
+        ("Camino Viejo de Montserrat", "Full Circuit"),
+        ("Iberian International Circuit", "Full Circuit"),
+        ("Ladera Test Track", "Full Circuit"),
+        ("Infineon Raceway", "Full Circuit"),
+        ("Sebring International Raceway", "Full Circuit"),
+        ("Fujimi Kaido", "Full Circuit"),
+        ("Twin Ring Motegi", "Full Circuit"),
+        ("Indianapolis Motor Speedway", "Full Circuit"),
+        ("Road America", "Full Circuit"),
     ]
-    for name, layout, img in fm4_tracks:
+    
+    # Sort tracks alphabetically
+    fm4_tracks.sort()
+
+    for name, layout in fm4_tracks:
         track = db.query(models.Track).filter(models.Track.name == name, models.Track.game_id == f4.id).first()
         if not track:
             db.add(models.Track(name=name, layout=layout, game_id=f4.id))
-        # Update image if exists
-        else:
-            # We don't have an image column in models.Track yet. I should add it.
-            pass
             
     # Add iconic tracks for other games
     other_tracks = [
@@ -94,10 +98,12 @@ def seed_data():
         ("Edinburgh", "City Circuit", fh4.id),
         ("Horizon Mexico", "Goliath", fh5.id)
     ]
+    
     for name, layout, game_id in other_tracks:
+        if not db.query(models.Track).filter(models.Track.name == name, models.Track.game_id == game_id).first():
             db.add(models.Track(name=name, layout=layout, game_id=game_id))
             
-    # Add Cars from the FM4 image
+    # Add Cars from FM4
     fm4_cars = [
         ("Ferrari", "F430"),
         ("Lotus", "2-Eleven"),
@@ -106,8 +112,24 @@ def seed_data():
         ("Corvette", "C6 Z06"),
         ("Dodge", "Viper '03"),
         ("Mercedes", "C63 '12"),
-        ("Bentley", "Cont SS")
+        ("Bentley", "Cont SS"),
+        ("BMW", "M3 E92"),
+        ("Nissan", "GT-R R35"),
+        ("Mazda", "RX-7 FD"),
+        ("Toyota", "Supra RZ"),
+        ("Mitsubishi", "Lancer Evo X"),
+        ("Subaru", "Impreza STI '08"),
+        ("Ford", "GT '05"),
+        ("Lamborghini", "Murcielago LP670"),
+        ("Aston Martin", "DBS"),
+        ("McLaren", "MP4-12C"),
+        ("Pagani", "Zonda Cinque"),
+        ("Koenigsegg", "Agera"),
     ]
+    
+    # Sort cars alphabetically by Make then Model
+    fm4_cars.sort()
+
     for make, model in fm4_cars:
         if not db.query(models.Car).filter(models.Car.make == make, models.Car.model == model, models.Car.game_id == f4.id).first():
             db.add(models.Car(make=make, model=model, game_id=f4.id))

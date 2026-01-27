@@ -25,15 +25,15 @@ def get_tracks(game_id: Optional[int] = None, db: Session = Depends(database.get
     query = db.query(models.Track)
     if game_id:
         query = query.filter(models.Track.game_id == game_id)
-    return query.all()
+    return query.order_by(models.Track.name.asc()).all()
 
 @router.get("/cars", response_model=List[schemas.Car])
 def get_cars(game_id: Optional[int] = None, db: Session = Depends(database.get_db)):
     query = db.query(models.Car)
     if game_id:
         query = query.filter(models.Car.game_id == game_id)
-    return query.all()
+    return query.order_by(models.Car.make.asc(), models.Car.model.asc()).all()
 
 @router.get("/classes", response_model=List[schemas.CarClass])
 def get_classes(db: Session = Depends(database.get_db)):
-    return db.query(models.CarClass).all()
+    return db.query(models.CarClass).order_by(models.CarClass.name.asc()).all()

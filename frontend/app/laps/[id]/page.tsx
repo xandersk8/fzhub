@@ -163,7 +163,7 @@ export default function LapDetailPage() {
             <div className="grid-main" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem', alignItems: 'start' }}>
                 <div>
                     <div className="card glass" style={{ padding: '2rem', marginBottom: '2rem' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2rem' }}>
+                        <div className="mobile-stack" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2rem' }}>
                             <div>
                                 <div style={{
                                     display: 'flex',

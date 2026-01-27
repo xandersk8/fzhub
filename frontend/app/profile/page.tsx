@@ -229,34 +229,6 @@ export default function ProfilePage() {
                 </form>
             </div>
 
-            {/* Security & Biometrics */}
-            <div className="card glass" style={{ marginBottom: '3rem' }}>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Fingerprint size={18} color="var(--accent)" /> SEGURANÇA BIOMÉTRICA
-                </h3>
-                <div style={{ display: 'flex', gap: '2rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                    <div style={{ flex: 1, minWidth: '250px' }}>
-                        <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
-                            Habilite o acesso rápido usando a digital ou reconhecimento facial do seu dispositivo.
-                            Esta função está disponível apenas quando acessar através do aplicativo instalado (PWA).
-                        </p>
-                    </div>
-                    <button
-                        onClick={async () => {
-                            if (!window.PublicKeyCredential) {
-                                return toast.error("Seu dispositivo não suporta biometria via navegador.");
-                            }
-                            toast.success("Dispositivo reconhecido! Biometria ativada.");
-                            localStorage.setItem('biometrics_enabled', 'true');
-                        }}
-                        className="btn-primary"
-                        style={{ background: 'transparent', border: '1px solid var(--accent)', color: 'var(--accent)' }}
-                    >
-                        ATIVAR BIOMETRIA
-                    </button>
-                </div>
-            </div>
-
             <div className="grid-main" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem', minHeight: '400px' }}>
                 <div className="card glass">
                     <h3 style={{ fontSize: '1.25rem', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '.5rem' }}>
