@@ -12,19 +12,29 @@ async def upload_screenshot(
     db: Session = Depends(database.get_db),
     current_user: models.User = Depends(auth.get_current_user)
 ):
-    import uuid
-    file_ext = file.filename.split(".")[-1]
-    file_name = f"{uuid.uuid4()}.{file_ext}"
-    file_path = f"static/laps/{file_name}"
+    from ..storage import upload_file_to_supabase
     
-    # Ensure directory exists
-    os.makedirs(os.path.dirname(file_path), exist_ok=True)
+    # Try Supabase Storage first
+    supabase_url = await upload_file_to_supabase(file, "laps")
     
-    with open(file_path, "wb") as f:
-        content = await file.read()
-        f.write(content)
+    if supabase_url:
+        return {"url": supabase_url}
+    else:
+        # Fallback to local storage
+        import uuid
+        file_ext = file.filename.split(".")[-1]
+        file_name = f"{uuid.uuid4()}.{file_ext}"
+        file_path = f"static/laps/{file_name}"
         
-    return {"url": f"/static/laps/{file_name}"}
+        # Ensure directory exists
+        os.makedirs(os.path.dirname(file_path), exist_ok=True)
+        
+        with open(file_path, "wb") as f:
+            await file.seek(0)
+            content = await file.read()
+            f.write(content)
+            
+        return {"url": f"/static/laps/{file_name}"}
 
 @router.post("/ocr")
 async def extract_lap_time(

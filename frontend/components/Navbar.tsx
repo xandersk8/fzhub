@@ -90,46 +90,27 @@ export default function Navbar() {
                     )}
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                     {user ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                        <>
                             <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: 600 }} className="hide-mobile">
                                 {user.username.toUpperCase()}
                             </span>
 
                             {/* Notification Bell */}
-                            <Link href="/profile" style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                            <Link href="/profile" style={{ position: 'relative', display: 'flex', alignItems: 'center', padding: '0.4rem' }}>
                                 <Bell size={20} color={unreadCount > 0 ? 'var(--primary)' : 'var(--text-muted)'} />
                                 {unreadCount > 0 && (
                                     <span style={{
-                                        position: 'absolute', top: '-5px', right: '-8px', background: 'var(--primary)',
-                                        color: 'white', fontSize: '0.6rem', padding: '1px 5px', borderRadius: '10px',
-                                        fontWeight: 700
+                                        position: 'absolute', top: '1px', right: '0px', background: 'var(--primary)',
+                                        color: 'white', fontSize: '0.55rem', padding: '1px 4px', borderRadius: '10px',
+                                        fontWeight: 800, border: '2px solid var(--background)'
                                     }}>
                                         {unreadCount}
                                     </span>
                                 )}
                             </Link>
-
-                            <button
-                                onClick={() => {
-                                    localStorage.removeItem('token');
-                                    window.location.href = '/login';
-                                }}
-                                style={{
-                                    background: 'rgba(255,255,255,0.05)',
-                                    border: '1px solid var(--border)',
-                                    color: 'var(--text)',
-                                    padding: '0.4rem 0.8rem',
-                                    borderRadius: '4px',
-                                    cursor: 'pointer',
-                                    fontSize: '0.75rem',
-                                    fontWeight: 700
-                                }}
-                            >
-                                LOGOFF
-                            </button>
-                        </div>
+                        </>
                     ) : (
                         <Link href="/login" className="btn-primary" style={{ fontSize: '0.8rem', padding: '0.5rem 1.2rem' }}>
                             {t('nav_login')}

@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status, File, UploadFile
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from datetime import timedelta
+import os
 from .. import database, models, schemas, auth
 
 router = APIRouter()
@@ -75,16 +76,29 @@ async def upload_avatar(
     db: Session = Depends(database.get_db),
     current_user: models.User = Depends(auth.get_current_user)
 ):
-    import uuid
-    file_ext = file.filename.split(".")[-1]
-    file_name = f"{uuid.uuid4()}.{file_ext}"
-    file_path = f"static/avatars/{file_name}"
+    from ..storage import upload_file_to_supabase
     
-    with open(file_path, "wb") as f:
-        content = await file.read()
-        f.write(content)
+    # Try Supabase Storage first
+    supabase_url = await upload_file_to_supabase(file, "avatars")
+    
+    if supabase_url:
+        current_user.avatar_url = supabase_url
+    else:
+        # Fallback to local storage
+        import uuid
+        file_ext = file.filename.split(".")[-1]
+        file_name = f"{uuid.uuid4()}.{file_ext}"
+        file_path = f"static/avatars/{file_name}"
         
-    current_user.avatar_url = f"/static/avatars/{file_name}"
+        os.makedirs(os.path.dirname(file_path), exist_ok=True)
+        
+        with open(file_path, "wb") as f:
+            # We need to seek back to start because upload_file_to_supabase might have read it
+            await file.seek(0)
+            content = await file.read()
+            f.write(content)
+        current_user.avatar_url = f"/static/avatars/{file_name}"
+
     db.commit()
     return {"url": current_user.avatar_url}
 

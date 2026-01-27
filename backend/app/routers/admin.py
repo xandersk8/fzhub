@@ -82,19 +82,30 @@ async def upload_track_map(
     if not track:
         raise HTTPException(status_code=404, detail="Track not found")
     
-    file_ext = file.filename.split(".")[-1]
-    file_name = f"track_{track_id}_{uuid.uuid4().hex[:8]}.{file_ext}"
-    file_path = f"static/tracks/{file_name}"
+    from ..storage import upload_file_to_supabase
     
-    os.makedirs("static/tracks", exist_ok=True)
+    # Try Supabase Storage first
+    supabase_url = await upload_file_to_supabase(file, "tracks")
     
-    with open(file_path, "wb") as f:
-        content = await file.read()
-        f.write(content)
+    if supabase_url:
+        track.image_url = supabase_url
+    else:
+        # Fallback to local storage
+        import uuid
+        file_ext = file.filename.split(".")[-1]
+        file_name = f"track_{track_id}_{uuid.uuid4().hex[:8]}.{file_ext}"
+        file_path = f"static/tracks/{file_name}"
         
-    track.image_url = f"/static/tracks/{file_name}"
+        os.makedirs("static/tracks", exist_ok=True)
+        
+        with open(file_path, "wb") as f:
+            await file.seek(0)
+            content = await file.read()
+            f.write(content)
+            
+        track.image_url = f"/static/tracks/{file_name}"
+
     db.commit()
-    
     return {"url": track.image_url}
 
 @router.post("/users/{user_id}/password")

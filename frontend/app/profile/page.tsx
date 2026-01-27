@@ -85,15 +85,17 @@ export default function ProfilePage() {
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '5rem' }}>
             {/* Header Info */}
-            <div className="card glass" style={{ marginBottom: '3rem', padding: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+            <div className="card glass mobile-stack" style={{ marginBottom: '3rem', padding: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }} className="mobile-stack">
                     <div style={{ position: 'relative' }}>
                         <div style={{
                             width: '100px', height: '100px', borderRadius: '50%', background: 'var(--surface-alt)',
                             display: 'flex', alignItems: 'center', justifyContent: 'center', border: '3px solid var(--primary)',
                             fontSize: '2.5rem', fontFamily: 'var(--font-display)', overflow: 'hidden'
                         }}>
-                            {user.avatar_url ? (
+                            {user.avatar_url?.startsWith('http') ? (
+                                <img src={user.avatar_url} alt="Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            ) : user.avatar_url ? (
                                 <img src={`${API_URL}${user.avatar_url}`} alt="Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             ) : (
                                 user.username[0].toUpperCase()
@@ -109,8 +111,8 @@ export default function ProfilePage() {
                     </div>
                     <div>
                         <h1 style={{ fontSize: '2.5rem', textTransform: 'uppercase' }}>{user.username}</h1>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-                            <p style={{ color: 'var(--text-muted)' }}>Registered Driver • {user.email}</p>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }} className="mobile-stack">
+                            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{user.email}</p>
                             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', cursor: 'pointer', background: 'var(--surface-alt)', padding: '0.2rem 0.8rem', borderRadius: '20px', border: '1px solid var(--border)' }}>
                                 <input
                                     type="checkbox"
@@ -132,7 +134,7 @@ export default function ProfilePage() {
                         </div>
                     </div>
                 </div>
-                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }} className="mobile-stack">
                     <div style={{ background: 'var(--surface-alt)', padding: '0.5rem 1rem', borderRadius: '8px', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                         <Languages size={18} color="var(--primary)" />
                         <select
@@ -140,14 +142,14 @@ export default function ProfilePage() {
                             onChange={(e) => setLanguage(e.target.value)}
                             style={{ background: 'transparent', border: 'none', color: 'var(--text)', outline: 'none', fontSize: '0.8rem', fontWeight: 700 }}
                         >
-                            <option value="pt-br">PORTUGUÊS (BR)</option>
-                            <option value="en">ENGLISH (US)</option>
+                            <option value="pt-br">PORTUGUÊS</option>
+                            <option value="en">ENGLISH</option>
                         </select>
                     </div>
                     <button
                         onClick={() => { localStorage.removeItem('token'); router.push('/login'); }}
                         className="btn-primary"
-                        style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'transparent', border: '1px solid var(--border)' }}
+                        style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'transparent', border: '1px solid var(--border)', padding: '0.6rem 1.2rem' }}
                     >
                         <LogOut size={18} /> LOGOUT
                     </button>

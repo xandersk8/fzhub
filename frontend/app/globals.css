@@ -179,20 +179,24 @@ table {
   .mobile-stack {
     flex-direction: column !important;
     align-items: center !important;
-    text-align: center;
-    gap: 1.5rem !important;
+    text-align: center !important;
+    gap: 1.25rem !important;
   }
 
-  /* Adjust register page grid */
-  form {
-    grid-template-columns: 1fr !important;
-    gap: 1.5rem !important;
+  .mobile-stack>* {
+    width: 100% !important;
+    text-align: center !important;
   }
 
-  /* Mobile Nav tweaks */
+  /* Fixed mobile nav */
   nav .container {
-    flex-wrap: wrap;
-    justify-content: center !important;
-    gap: 0.5rem;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    padding: 0 1rem !important;
+    gap: 0 !important;
+  }
+
+  nav a {
+    font-size: 0.85rem !important;
   }
 }
