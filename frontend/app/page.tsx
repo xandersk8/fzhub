@@ -9,21 +9,27 @@ export default function Home() {
   const { t } = useLanguage();
   const [stats, setStats] = useState({ total_drivers: 0, total_laps: 0, total_games: 0, fastest_driver: 'N/A' });
   const [recentLaps, setRecentLaps] = useState([]);
+  const [activities, setActivities] = useState([]);
+  const [events, setEvents] = useState([]);
   const [highlights, setHighlights] = useState([]);
   const [lastUpdate, setLastUpdate] = useState(new Date());
 
   useEffect(() => {
     async function fetchData() {
       try {
-        const [statsRes, lapsRes, highlightsRes] = await Promise.all([
+        const [statsRes, lapsRes, highlightsRes, actsRes, eventsRes] = await Promise.all([
           fetch(`${API_URL}/stats/global`),
           fetch(`${API_URL}/laps/?limit=6`),
-          fetch(`${API_URL}/laps/highlights/`)
+          fetch(`${API_URL}/laps/highlights/`),
+          fetch(`${API_URL}/activities/`),
+          fetch(`${API_URL}/events/`)
         ]);
 
         if (statsRes.ok) setStats(await statsRes.json());
         if (lapsRes.ok) setRecentLaps(await lapsRes.json());
         if (highlightsRes.ok) setHighlights(await highlightsRes.json());
+        if (actsRes.ok) setActivities(await actsRes.json());
+        if (eventsRes.ok) setEvents(await eventsRes.json());
         setLastUpdate(new Date());
       } catch (err) {
         console.error(err);
@@ -142,31 +148,54 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Live Feed */}
+        {/* Live Activity Feed */}
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '3rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
               <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'rgb(0, 255, 0)', boxShadow: '0 0 10px rgb(0, 255, 0)' }}></div>
               <h2 style={{ fontSize: '1.5rem', letterSpacing: '2px' }}>{t('home_live_feed')}</h2>
             </div>
-            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>UPDATE: {lastUpdate.toLocaleTimeString()}</div>
           </div>
 
-          <div className="glass" style={{ borderRadius: '12px', border: '1px solid var(--border)', overflow: 'hidden' }}>
-            <div style={{ maxHeight: '600px', overflowY: 'auto' }}>
-              {recentLaps.map((lap: any) => (
-                <Link href={`/laps/${lap.id}`} key={lap.id} style={{ display: 'block', padding: '1.25rem', borderBottom: '1px solid var(--border)', animation: 'slideIn 0.3s ease-out', textDecoration: 'none', color: 'inherit' }} className="glow-hover">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                    <span style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.8rem' }}>{lap.user.username}</span>
-                    <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{new Date(lap.created_at).toLocaleTimeString()}</span>
+          <div className="glass" style={{ borderRadius: '12px', border: '1px solid var(--border)', overflow: 'hidden', marginBottom: '3rem' }}>
+            <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
+              {activities.length > 0 ? activities.map((act: any) => (
+                <div key={act.id} style={{ display: 'block', padding: '1.25rem', borderBottom: '1px solid var(--border)', animation: 'slideIn 0.3s ease-out' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.2rem' }}>
+                    <span style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.8rem' }}>{act.username?.toUpperCase()}</span>
+                    <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{new Date(act.created_at).toLocaleTimeString()}</span>
                   </div>
-                  <div style={{ fontSize: '0.9rem', marginBottom: '0.25rem' }}>{lap.lap_time_str}</div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <Map size={10} /> {lap.track.name} • {lap.car.model}
+                  <div style={{ fontSize: '0.9rem' }}>
+                    {act.content}
                   </div>
-                </Link>
-              ))}
+                  {act.lap_id && (
+                    <Link href={`/laps/${act.lap_id}`} style={{ fontSize: '0.7rem', color: 'var(--accent)', textDecoration: 'none', marginTop: '0.5rem', display: 'inline-block' }}>
+                      VER TELEMETRIA →
+                    </Link>
+                  )}
+                </div>
+              )) : (
+                <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>Silêncio nos boxes por enquanto...</div>
+              )}
             </div>
+          </div>
+
+          {/* Seasonal Events Teaser */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '1.5rem' }}>
+            <Clock size={20} color="var(--primary)" />
+            <h2 style={{ fontSize: '1.2rem' }}>EVENTOS ATIVOS</h2>
+          </div>
+          <div className="card glass" style={{ border: '1px solid var(--primary)' }}>
+            {events.filter((e: any) => e.is_active).length > 0 ? events.filter((e: any) => e.is_active).map((ev: any) => (
+              <div key={ev.id}>
+                <div style={{ fontWeight: 700, color: 'var(--primary)', fontSize: '1rem' }}>{ev.title}</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0.5rem 0' }}>{ev.description}</div>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600 }}>{ev.track_name} • Classe {ev.class_name}</div>
+                <Link href="/rankings" style={{ display: 'block', marginTop: '1rem', color: 'var(--accent)', fontSize: '0.75rem', fontWeight: 700 }}>PARTICIPAR DO EVENTO →</Link>
+              </div>
+            )) : (
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Nenhum desafio ativo no momento. Volte em breve!</div>
+            )}
           </div>
         </div>
       </div>

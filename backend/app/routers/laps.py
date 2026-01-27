@@ -154,20 +154,37 @@ def create_lap(
     )
     db.add(db_lap)
     
+    # Gamification and Activities
+    from ..gamification import add_xp
+    add_xp(current_user, 100, db) # 100 XP for posting
+    
+    db.add(models.Activity(
+        user_id=current_user.id,
+        type="lap_posted",
+        content=f"registrou um novo tempo em {track.name}",
+        lap_id=db_lap.id
+    ))
+
     # Notification logic: check if this beats someone
-    # Simple check for now: did you beat the previous best?
     previous_best = db.query(models.Lap).filter(
         models.Lap.track_id == lap.track_id,
         models.Lap.class_id == lap.class_id,
+        models.Lap.status == "validated" # Only notify if beating a validated time
     ).order_by(models.Lap.lap_time.asc()).first()
 
     if previous_best and lap.lap_time < previous_best.lap_time and previous_best.user_id != current_user.id:
-        # Create notification for previous record holder
+        add_xp(current_user, 200, db) # Bonus XP for beating a record
         db.add(models.Notification(
             user_id=previous_best.user_id,
             title="🏁 Recorde Batido!",
             content=f"{current_user.username} superou seu tempo em {track.name}!",
             link=f"/rankings?track_id={track.id}"
+        ))
+        db.add(models.Activity(
+            user_id=current_user.id,
+            type="record_broken",
+            content=f"bateu o recorde de {previous_best.user.username} em {track.name}!",
+            lap_id=db_lap.id
         ))
 
     db.commit()
@@ -258,7 +275,10 @@ def get_rankings(
             status=lap.status,
             date=lap.date,
             medal=medal,
-            diff_to_first=diff_str
+            diff_to_first=diff_str,
+            xp=lap.user.xp,
+            level=lap.user.level,
+            user_avatar=lap.user.avatar_url
         ))
         
     return rankings

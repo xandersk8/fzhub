@@ -15,9 +15,13 @@ class User(Base):
     is_admin = Column(Boolean, default=False)
     is_public = Column(Boolean, default=True)
     language = Column(String, default="pt-br")
+    xp = Column(Integer, default=0)
+    level = Column(Integer, default=1)
+    title = Column(String, default="Piloto Estreante")
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     laps = relationship("Lap", back_populates="user")
+    garage_items = relationship("GarageItem", back_populates="user")
 
 class Game(Base):
     __tablename__ = "games"
@@ -82,6 +86,7 @@ class Lap(Base):
     
     status = Column(String, default="pending") # pending, validated, rejected
     is_highlighted = Column(Boolean, default=False)
+    setup_data = Column(Text, nullable=True) # JSON or descriptive text
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     user = relationship("User", back_populates="laps")
@@ -127,3 +132,44 @@ class Notification(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     user = relationship("User")
+
+class Activity(Base):
+    __tablename__ = "activities"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    type = Column(String) # lap_posted, medal_earned, record_broken
+    content = Column(String)
+    lap_id = Column(Integer, ForeignKey("laps.id"), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    user = relationship("User")
+    lap = relationship("Lap")
+
+class GarageItem(Base):
+    __tablename__ = "garage_items"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    car_id = Column(Integer, ForeignKey("cars.id"))
+    description = Column(String, nullable=True)
+    image_url = Column(String)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    user = relationship("User", back_populates="garage_items")
+    car = relationship("Car")
+
+class Event(Base):
+    __tablename__ = "events"
+
+    id = Column(Integer, primary_key=True, index=True)
+    track_id = Column(Integer, ForeignKey("tracks.id"))
+    class_id = Column(Integer, ForeignKey("car_classes.id"))
+    title = Column(String)
+    description = Column(Text)
+    start_date = Column(DateTime(timezone=True))
+    end_date = Column(DateTime(timezone=True))
+    is_active = Column(Boolean, default=True)
+
+    track = relationship("Track")
+    car_class = relationship("CarClass")

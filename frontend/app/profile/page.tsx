@@ -13,6 +13,11 @@ export default function ProfilePage() {
     const [laps, setLaps] = useState<any[]>([]);
     const [stats, setStats] = useState<any>(null);
     const [notifications, setNotifications] = useState<any[]>([]);
+    const [garageItems, setGarageItems] = useState<any[]>([]);
+    const [allCars, setAllCars] = useState<any[]>([]);
+    const [newGarageCar, setNewGarageCar] = useState({ car_id: '', description: '' });
+    const [garageFile, setGarageFile] = useState<File | null>(null);
+    const [activeTab, setActiveTab] = useState('telemetry'); // telemetry or garage
     const [loading, setLoading] = useState(true);
     const router = useRouter();
 
@@ -30,15 +35,19 @@ export default function ProfilePage() {
                     const userData = await userRes.json();
                     setUser(userData);
 
-                    const [lapsRes, statsRes, notifRes] = await Promise.all([
+                    const [lapsRes, statsRes, notifRes, garageRes, carsRes] = await Promise.all([
                         fetchWithAuth(`/laps/?user_id=${userData.id}`),
                         fetchWithAuth(`/stats/user/${userData.id}`),
-                        fetchWithAuth(`/notifications/`)
+                        fetchWithAuth(`/notifications/`),
+                        fetchWithAuth(`/garage/${userData.id}`),
+                        fetch(`${API_URL}/metadata/cars`)
                     ]);
 
                     if (lapsRes.ok) setLaps(await lapsRes.json());
                     if (statsRes.ok) setStats(await statsRes.json());
                     if (notifRes.ok) setNotifications(await notifRes.json());
+                    if (garageRes.ok) setGarageItems(await garageRes.json());
+                    if (carsRes.ok) setAllCars(await carsRes.json());
                 } else {
                     router.push('/login');
                 }
@@ -110,7 +119,19 @@ export default function ProfilePage() {
                         </label>
                     </div>
                     <div>
-                        <h1 style={{ fontSize: '2.5rem', textTransform: 'uppercase' }}>{user.username}</h1>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.5rem' }}>
+                            <h1 style={{ fontSize: '2.5rem', textTransform: 'uppercase', margin: 0 }}>{user.username}</h1>
+                            <div style={{ padding: '0.3rem 0.8rem', background: 'var(--primary)', color: 'white', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 800 }}>
+                                LVL {user.level}
+                            </div>
+                        </div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--accent)', fontWeight: 700, marginBottom: '1rem', letterSpacing: '1px' }}>{user.title.toUpperCase()}</div>
+
+                        {/* XP Bar */}
+                        <div style={{ width: '300px', height: '6px', background: 'var(--surface-alt)', borderRadius: '10px', marginBottom: '1.5rem', overflow: 'hidden', border: '1px solid var(--border)' }}>
+                            <div style={{ width: `${(user.xp % 1000) / 10}%`, height: '100%', background: 'linear-gradient(90deg, var(--primary), #ff6b6b)', boxShadow: '0 0 10px var(--primary-glow)' }}></div>
+                        </div>
+
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }} className="mobile-stack">
                             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{user.email}</p>
                             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', cursor: 'pointer', background: 'var(--surface-alt)', padding: '0.2rem 0.8rem', borderRadius: '20px', border: '1px solid var(--border)' }}>
@@ -253,70 +274,182 @@ export default function ProfilePage() {
                 </div>
             </div>
 
-            <div className="grid-main" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem', minHeight: '400px' }}>
-                <div className="card glass">
-                    <h3 style={{ fontSize: '1.25rem', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '.5rem' }}>
-                        <TrendingUp size={20} color="var(--primary)" /> {t('prof_evolution')}
-                    </h3>
-                    <div style={{ width: '100%', height: '300px' }}>
-                        {stats?.evolution_data && stats.evolution_data.length > 0 ? (
-                            <ResponsiveContainer width="100%" height="100%">
-                                <LineChart data={stats.evolution_data}>
-                                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                                    <XAxis dataKey="date" stroke="var(--text-muted)" fontSize={12} />
-                                    <YAxis domain={['auto', 'auto']} stroke="var(--text-muted)" fontSize={12} />
-                                    <Tooltip
-                                        contentStyle={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
-                                        labelStyle={{ color: 'var(--primary)' }}
-                                    />
-                                    <Line type="monotone" dataKey="time" stroke="var(--primary)" strokeWidth={2} dot={{ fill: 'var(--primary)' }} />
-                                </LineChart>
-                            </ResponsiveContainer>
-                        ) : (
-                            <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>
-                                Need more laps to generate performance data.
-                            </div>
-                        )}
+            {/* Tabs */}
+            <div style={{ display: 'flex', gap: '2rem', marginBottom: '2rem', borderBottom: '1px solid var(--border)' }}>
+                <button
+                    onClick={() => setActiveTab('telemetry')}
+                    style={{ padding: '1rem 0', background: 'transparent', border: 'none', color: activeTab === 'telemetry' ? 'var(--primary)' : 'var(--text-muted)', borderBottom: activeTab === 'telemetry' ? '3px solid var(--primary)' : 'none', cursor: 'pointer', fontWeight: 700 }}
+                >
+                    MINHA TELEMETRIA
+                </button>
+                <button
+                    onClick={() => setActiveTab('garage')}
+                    style={{ padding: '1rem 0', background: 'transparent', border: 'none', color: activeTab === 'garage' ? 'var(--primary)' : 'var(--text-muted)', borderBottom: activeTab === 'garage' ? '3px solid var(--primary)' : 'none', cursor: 'pointer', fontWeight: 700 }}
+                >
+                    MINHA GARAGEM
+                </button>
+            </div>
+
+            {activeTab === 'telemetry' ? (
+                <div className="grid-main" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem', minHeight: '400px' }}>
+                    <div className="card glass">
+                        <h3 style={{ fontSize: '1.25rem', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '.5rem' }}>
+                            <TrendingUp size={20} color="var(--primary)" /> {t('prof_evolution')}
+                        </h3>
+                        <div style={{ width: '100%', height: '300px' }}>
+                            {stats?.evolution_data && stats.evolution_data.length > 0 ? (
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <LineChart data={stats.evolution_data}>
+                                        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                                        <XAxis dataKey="date" stroke="var(--text-muted)" fontSize={12} />
+                                        <YAxis domain={['auto', 'auto']} stroke="var(--text-muted)" fontSize={12} />
+                                        <Tooltip
+                                            contentStyle={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+                                            labelStyle={{ color: 'var(--primary)' }}
+                                        />
+                                        <Line type="monotone" dataKey="time" stroke="var(--primary)" strokeWidth={2} dot={{ fill: 'var(--primary)' }} />
+                                    </LineChart>
+                                </ResponsiveContainer>
+                            ) : (
+                                <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>
+                                    Need more laps to generate performance data.
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="card glass" style={{ maxHeight: '420px', overflowY: 'auto' }}>
+                        <h3 style={{ fontSize: '1.25rem', marginBottom: '1.5rem' }}>{t('prof_recent')}</h3>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                            {laps.length === 0 ? (
+                                <p style={{ color: 'var(--text-muted)' }}>No laps available.</p>
+                            ) : (
+                                laps.reverse().map((lap) => (
+                                    <div key={lap.id} style={{ padding: '1rem', background: 'var(--surface-alt)', borderRadius: '4px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderLeft: '2px solid var(--border)' }}>
+                                        <div>
+                                            <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>{lap.track.name}</div>
+                                            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{lap.car.make} • {lap.car_class.name}</div>
+                                        </div>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                            <div style={{ textAlign: 'right', fontFamily: 'var(--font-display)', color: 'var(--primary)' }}>
+                                                {lap.lap_time_str}
+                                            </div>
+                                            <button
+                                                onClick={async () => {
+                                                    if (!confirm("Remover este registro?")) return;
+                                                    const res = await fetchWithAuth(`/laps/${lap.id}`, { method: 'DELETE' });
+                                                    if (res.ok) {
+                                                        setLaps(prev => prev.filter(l => l.id !== lap.id));
+                                                        toast.success("Tempo excluído");
+                                                    }
+                                                }}
+                                                style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '4px' }}
+                                                className="glow-hover"
+                                            >
+                                                <Trash2 size={16} />
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))
+                            )}
+                        </div>
                     </div>
                 </div>
+            ) : (
+                /* Garage Tab Content */
+                <div>
+                    <div className="card glass" style={{ marginBottom: '2rem', padding: '1.5rem' }}>
+                        <h4 style={{ marginBottom: '1.5rem', fontSize: '1rem', color: 'var(--primary)' }}>ADICIONAR À GARAGEM</h4>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', alignItems: 'flex-end' }}>
+                            <div>
+                                <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>CARRO</label>
+                                <select
+                                    value={newGarageCar.car_id}
+                                    onChange={(e) => setNewGarageCar({ ...newGarageCar, car_id: e.target.value })}
+                                    style={{ width: '100%', padding: '0.8rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px' }}
+                                >
+                                    <option value="">Selecione um carro...</option>
+                                    {allCars.map((c: any) => <option key={c.id} value={c.id}>{c.make} {c.model}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>DESCRIÇÃO / SETUP</label>
+                                <input
+                                    placeholder="Ex: Meu setup de Drift..."
+                                    value={newGarageCar.description}
+                                    onChange={(e) => setNewGarageCar({ ...newGarageCar, description: e.target.value })}
+                                    style={{ width: '100%', padding: '0.8rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px' }}
+                                />
+                            </div>
+                            <div>
+                                <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>FOTO DO CARRO</label>
+                                <input type="file" onChange={(e) => setGarageFile(e.target.files ? e.target.files[0] : null)} />
+                            </div>
+                            <button
+                                onClick={async () => {
+                                    if (!newGarageCar.car_id || !garageFile) return toast.error("Selecione o carro e a foto.");
+                                    const formData = new FormData();
+                                    formData.append('file', garageFile);
+                                    const token = localStorage.getItem('token');
+                                    const res = await fetch(`${API_URL}/garage/?car_id=${newGarageCar.car_id}&description=${newGarageCar.description}`, {
+                                        method: 'POST',
+                                        headers: { 'Authorization': `Bearer ${token}` },
+                                        body: formData
+                                    });
+                                    if (res.ok) {
+                                        const newItem = await res.json();
+                                        setGarageItems([newItem, ...garageItems]);
+                                        setNewGarageCar({ car_id: '', description: '' });
+                                        setGarageFile(null);
+                                        toast.success("Carro adicionado à vitrine!");
+                                    }
+                                }}
+                                className="btn-primary"
+                                style={{ padding: '0.8rem' }}
+                            >
+                                ADICIONAR
+                            </button>
+                        </div>
+                    </div>
 
-                <div className="card glass" style={{ maxHeight: '420px', overflowY: 'auto' }}>
-                    <h3 style={{ fontSize: '1.25rem', marginBottom: '1.5rem' }}>{t('prof_recent')}</h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        {laps.length === 0 ? (
-                            <p style={{ color: 'var(--text-muted)' }}>No laps available.</p>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2rem' }}>
+                        {garageItems.length === 0 ? (
+                            <div className="card glass" style={{ gridColumn: '1/-1', textAlign: 'center', padding: '5rem' }}>
+                                <Car size={48} color="var(--text-muted)" style={{ marginBottom: '1rem', opacity: 0.2 }} />
+                                <p style={{ color: 'var(--text-muted)' }}>Sua garagem está vazia. Adicione fotos dos seus carros favoritos!</p>
+                            </div>
                         ) : (
-                            laps.reverse().map((lap) => (
-                                <div key={lap.id} style={{ padding: '1rem', background: 'var(--surface-alt)', borderRadius: '4px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderLeft: '2px solid var(--border)' }}>
-                                    <div>
-                                        <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>{lap.track.name}</div>
-                                        <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{lap.car.make} • {lap.car_class.name}</div>
-                                    </div>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                                        <div style={{ textAlign: 'right', fontFamily: 'var(--font-display)', color: 'var(--primary)' }}>
-                                            {lap.lap_time_str}
+                            garageItems.map((item: any) => (
+                                <div key={item.id} className="card glass" style={{ padding: 0, overflow: 'hidden' }}>
+                                    <div style={{ width: '100%', height: '180px', background: `url(${item.image_url.startsWith('http') ? item.image_url : API_URL + item.image_url}) center/cover` }}></div>
+                                    <div style={{ padding: '1.25rem' }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                                            <div>
+                                                <div style={{ fontWeight: 700, color: 'var(--primary)' }}>{item.car_make}</div>
+                                                <div style={{ fontWeight: 600 }}>{item.car_model}</div>
+                                            </div>
+                                            <button
+                                                onClick={async () => {
+                                                    if (!confirm("Remover da garagem?")) return;
+                                                    const res = await fetchWithAuth(`/garage/${item.id}`, { method: 'DELETE' });
+                                                    if (res.ok) {
+                                                        setGarageItems(prev => prev.filter(i => i.id !== item.id));
+                                                        toast.success("Removido com sucesso");
+                                                    }
+                                                }}
+                                                style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.2)', cursor: 'pointer' }}
+                                            >
+                                                <Trash2 size={14} />
+                                            </button>
                                         </div>
-                                        <button
-                                            onClick={async () => {
-                                                if (!confirm("Remover este registro?")) return;
-                                                const res = await fetchWithAuth(`/laps/${lap.id}`, { method: 'DELETE' });
-                                                if (res.ok) {
-                                                    setLaps(prev => prev.filter(l => l.id !== lap.id));
-                                                    toast.success("Tempo excluído");
-                                                }
-                                            }}
-                                            style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '4px' }}
-                                            className="glow-hover"
-                                        >
-                                            <Trash2 size={16} />
-                                        </button>
+                                        {item.description && <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '1rem' }}>{item.description}</p>}
                                     </div>
                                 </div>
                             ))
                         )}
                     </div>
                 </div>
-            </div>
+            )}
         </div>
     );
 }

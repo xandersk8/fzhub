@@ -17,6 +17,9 @@ class User(UserBase):
     is_admin: bool
     is_public: bool
     language: str
+    xp: int
+    level: int
+    title: str
     created_at: datetime
 
 class UserUpdate(BaseModel):
@@ -125,6 +128,7 @@ class LapBase(BaseModel):
     notes: Optional[str] = None
     screenshot_url: Optional[str] = None
     video_url: Optional[str] = None
+    setup_data: Optional[str] = None
 
 class LapCreate(LapBase):
     pass
@@ -164,6 +168,9 @@ class RankingEntry(BaseModel):
     date: datetime
     medal: Optional[str] = None # gold, silver, bronze
     diff_to_first: Optional[str] = None
+    xp: Optional[int] = 0 # Added
+    level: Optional[int] = 1 # Added
+    user_avatar: Optional[str] = None # Added
 
 # Notification Schemas
 class NotificationBase(BaseModel):
@@ -188,3 +195,53 @@ class UserStats(BaseModel):
     evolution_data: List[dict]
     medals_count: dict = {"gold": 0, "silver": 0, "bronze": 0}
     achievements: List[str] = []
+    xp_to_next_level: int = 1000
+
+# Activity Schemas
+class ActivityBase(BaseModel):
+    type: str # lap_posted, medal_earned, record_broken
+    content: str
+    lap_id: Optional[int] = None
+
+class Activity(ActivityBase):
+    id: int
+    user_id: int
+    created_at: datetime
+    username: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+# Garage Schemas
+class GarageItemBase(BaseModel):
+    car_id: int
+    description: Optional[str] = None
+    image_url: str
+
+class GarageItem(GarageItemBase):
+    id: int
+    user_id: int
+    created_at: datetime
+    car_make: Optional[str] = None
+    car_model: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+# Event Schemas
+class EventBase(BaseModel):
+    track_id: int
+    class_id: int
+    title: str
+    description: str
+    start_date: datetime
+    end_date: datetime
+
+class Event(EventBase):
+    id: int
+    is_active: bool
+    track_name: Optional[str] = None
+    class_name: Optional[str] = None
+
+    class Config:
+        from_attributes = True

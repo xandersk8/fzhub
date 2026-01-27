@@ -258,9 +258,21 @@ export default function LapDetailPage() {
                         )}
 
                         {lap.notes && (
-                            <div style={{ padding: '1.5rem', background: 'var(--surface-alt)', borderRadius: '4px' }}>
+                            <div style={{ padding: '1.5rem', background: 'var(--surface-alt)', borderRadius: '4px', marginBottom: '2rem' }}>
                                 <h4 style={{ marginBottom: '0.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>DRIVER NOTES</h4>
                                 <p>{lap.notes}</p>
+                            </div>
+                        )}
+
+                        {lap.setup_data && (
+                            <div style={{ padding: '1.5rem', background: 'rgba(255, 255, 255, 0.02)', borderRadius: '4px', border: '1px solid var(--border)' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+                                    <Zap size={18} color="var(--primary)" />
+                                    <h4 style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>CONFIGURAÇÃO / SETUP</h4>
+                                </div>
+                                <div style={{ whiteSpace: 'pre-wrap', fontSize: '0.9rem', color: 'var(--text)', fontFamily: 'monospace' }}>
+                                    {lap.setup_data}
+                                </div>
                             </div>
                         )}
                     </div>

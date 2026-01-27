@@ -5,7 +5,7 @@ import os
 from .database import engine, Base
 from .seeder import seed_data
 from .migrate import migrate
-from .routers import auth, laps, metadata, comments, stats, votes, admin, notifications
+from .routers import auth, laps, metadata, comments, stats, votes, admin, notifications, activities, garage, events
 
 # Create tables and run migrations on startup
 Base.metadata.create_all(bind=engine)
@@ -36,6 +36,9 @@ app.include_router(comments.router, prefix="/comments", tags=["Comments"])
 app.include_router(stats.router, prefix="/stats", tags=["Statistics"])
 app.include_router(votes.router, prefix="/votes", tags=["Community Validation"])
 app.include_router(notifications.router, prefix="/notifications", tags=["User Notifications"])
+app.include_router(activities.router, prefix="/activities", tags=["Social Activity"])
+app.include_router(garage.router, prefix="/garage", tags=["User Garage"])
+app.include_router(events.router, prefix="/events", tags=["Season Events"])
 app.include_router(admin.router, prefix="/admin", tags=["Administrator Content Management"])
 
 @app.get("/")

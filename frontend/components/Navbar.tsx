@@ -57,6 +57,13 @@ export default function Navbar() {
                 </Link>
 
                 <div style={{ display: 'flex', gap: '2rem' }}>
+                    <Link href="/events" style={{
+                        fontFamily: 'var(--font-racing)',
+                        color: pathname === '/events' ? 'var(--primary)' : 'var(--text)',
+                        fontSize: '1.1rem'
+                    }}>
+                        EVENTOS
+                    </Link>
                     <Link href="/rankings" style={{
                         fontFamily: 'var(--font-racing)',
                         color: pathname === '/rankings' ? 'var(--primary)' : 'var(--text)',

@@ -23,7 +23,8 @@ export default function RegisterLapPage() {
         lap_time_ms: '',
         type: 'Hotlap',
         notes: '',
-        video_url: ''
+        video_url: '',
+        setup_data: ''
     });
 
     const [screenshot, setScreenshot] = useState<File | null>(null);
@@ -113,7 +114,8 @@ export default function RegisterLapPage() {
                 type: formData.type,
                 notes: formData.notes,
                 video_url: formData.video_url,
-                screenshot_url: screenshotUrl
+                screenshot_url: screenshotUrl,
+                setup_data: formData.setup_data
             };
 
             const response = await fetchWithAuth('/laps/', {
@@ -357,7 +359,16 @@ export default function RegisterLapPage() {
                                 </div>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.75rem', fontWeight: 700 }}>{t('reg_label_notes')}</label>
-                                    <textarea value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} style={{ width: '100%', height: '140px', padding: '1rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px', resize: 'none' }} />
+                                    <textarea value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} style={{ width: '100%', height: '100px', padding: '1rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px', resize: 'none' }} />
+                                </div>
+                                <div>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.75rem', fontWeight: 700 }}>{t('SETUP DO CARRO (OPCIONAL)')}</label>
+                                    <textarea
+                                        placeholder="Pneus, Cambagem, Suspensão..."
+                                        value={formData.setup_data}
+                                        onChange={(e) => setFormData({ ...formData, setup_data: e.target.value })}
+                                        style={{ width: '100%', height: '140px', padding: '1rem', background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border)', color: 'var(--accent)', borderRadius: '4px', resize: 'none', fontFamily: 'monospace' }}
+                                    />
                                 </div>
                             </div>
                         </div>
