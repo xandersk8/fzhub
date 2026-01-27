@@ -2,13 +2,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { fetchWithAuth } from '@/lib/api';
+import { fetchWithAuth, API_URL } from '@/lib/api';
 import { useLanguage } from './LanguageContext';
+import { Bell } from 'lucide-react';
 
 export default function Navbar() {
     const pathname = usePathname();
     const { t } = useLanguage();
     const [user, setUser] = useState<any>(null);
+    const [notifications, setNotifications] = useState<any[]>([]);
 
     useEffect(() => {
         const token = localStorage.getItem('token');
@@ -17,10 +19,18 @@ export default function Navbar() {
                 .then(res => res.ok ? res.json() : null)
                 .then(data => setUser(data))
                 .catch(() => setUser(null));
+
+            fetchWithAuth('/notifications/')
+                .then(res => res.ok ? res.json() : [])
+                .then(data => setNotifications(data))
+                .catch(() => { });
         } else {
             setUser(null);
+            setNotifications([]);
         }
     }, [pathname]);
+
+    const unreadCount = notifications.filter(n => !n.is_read).length;
 
     return (
         <nav className="glass" style={{
@@ -86,6 +96,21 @@ export default function Navbar() {
                             <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: 600 }} className="hide-mobile">
                                 {user.username.toUpperCase()}
                             </span>
+
+                            {/* Notification Bell */}
+                            <Link href="/profile" style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                                <Bell size={20} color={unreadCount > 0 ? 'var(--primary)' : 'var(--text-muted)'} />
+                                {unreadCount > 0 && (
+                                    <span style={{
+                                        position: 'absolute', top: '-5px', right: '-8px', background: 'var(--primary)',
+                                        color: 'white', fontSize: '0.6rem', padding: '1px 5px', borderRadius: '10px',
+                                        fontWeight: 700
+                                    }}>
+                                        {unreadCount}
+                                    </span>
+                                )}
+                            </Link>
+
                             <button
                                 onClick={() => {
                                     localStorage.removeItem('token');

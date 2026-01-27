@@ -49,12 +49,47 @@ def get_user_stats(user_id: int, db: Session = Depends(database.get_db)):
             "track": lap.track.name
         })
         
+    # Medals and Achievements
+    # Logic: fetch all user laps, and for each, see its rank in its track/class
+    user_laps = db.query(models.Lap).filter(models.Lap.user_id == user_id).all()
+    medals = {"gold": 0, "silver": 0, "bronze": 0}
+    achievements = []
+    
+    first_places = 0
+    
+    for lap in user_laps:
+        # Get rank for this specific lap context
+        all_laps = db.query(models.Lap.lap_time).filter(
+            models.Lap.track_id == lap.track_id,
+            models.Lap.class_id == lap.class_id
+        ).order_by(models.Lap.lap_time.asc()).all()
+        
+        times = [t[0] for t in all_laps]
+        try:
+            rank = times.index(lap.lap_time) + 1
+            total = len(times)
+            
+            if rank == 1: 
+                medals["gold"] += 1
+                first_places += 1
+            elif rank <= max(2, total * 0.1): medals["gold"] += 1
+            elif rank <= max(3, total * 0.3): medals["silver"] += 1
+            elif rank <= max(10, total * 0.6): medals["bronze"] += 1
+        except: pass
+
+    if first_places >= 1: achievements.append("🏁 FIRST PLACE!")
+    if first_places >= 5: achievements.append("👑 CIRCUIT KING")
+    if total_laps >= 50: achievements.append("🏋️ TELEMETRY ADDICT")
+    if medals["gold"] >= 10: achievements.append("🥇 GOLD COLLECTOR")
+
     return {
         "total_laps": total_laps,
         "best_lap_time": best_lap,
         "favorite_track": favorite_track,
         "favorite_car": favorite_car,
-        "evolution_data": evolution_data
+        "evolution_data": evolution_data,
+        "medals_count": medals,
+        "achievements": achievements
     }
 
 @router.get("/global", response_model=dict)

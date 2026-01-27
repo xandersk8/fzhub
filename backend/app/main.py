@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 import os
 from .database import engine, Base
 from .seeder import seed_data
-from .routers import auth, laps, metadata, comments, stats, votes, admin
+from .routers import auth, laps, metadata, comments, stats, votes, admin, notifications
 
 # Create tables and seed data on startup
 Base.metadata.create_all(bind=engine)
@@ -33,6 +33,7 @@ app.include_router(metadata.router, prefix="/metadata", tags=["Metadata"])
 app.include_router(comments.router, prefix="/comments", tags=["Comments"])
 app.include_router(stats.router, prefix="/stats", tags=["Statistics"])
 app.include_router(votes.router, prefix="/votes", tags=["Community Validation"])
+app.include_router(notifications.router, prefix="/notifications", tags=["User Notifications"])
 app.include_router(admin.router, prefix="/admin", tags=["Administrator Content Management"])
 
 @app.get("/")

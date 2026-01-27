@@ -36,6 +36,9 @@ class Track(Base):
     name = Column(String)
     layout = Column(String, nullable=True)
     image_url = Column(String, nullable=True)
+    target_gold = Column(Integer, nullable=True) # in ms
+    target_silver = Column(Integer, nullable=True)
+    target_bronze = Column(Integer, nullable=True)
 
     game = relationship("Game", back_populates="tracks")
     laps = relationship("Lap", back_populates="track")
@@ -110,4 +113,17 @@ class Vote(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     lap = relationship("Lap", back_populates="votes")
+    user = relationship("User")
+
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    title = Column(String)
+    content = Column(Text)
+    link = Column(String, nullable=True) # e.g. /laps/45
+    is_read = Column(Boolean, default=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
     user = relationship("User")

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { fetchWithAuth, uploadAvatar, API_URL } from '@/lib/api';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { Trophy, History, TrendingUp, Car, Map, LogOut, Camera, Languages, Trash2, Lock, Fingerprint } from 'lucide-react';
+import { Trophy, History, TrendingUp, Car, Map, LogOut, Camera, Languages, Trash2, Lock, Bell } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useLanguage } from '@/components/LanguageContext';
 
@@ -12,6 +12,7 @@ export default function ProfilePage() {
     const [user, setUser] = useState<any>(null);
     const [laps, setLaps] = useState<any[]>([]);
     const [stats, setStats] = useState<any>(null);
+    const [notifications, setNotifications] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const router = useRouter();
 
@@ -29,13 +30,15 @@ export default function ProfilePage() {
                     const userData = await userRes.json();
                     setUser(userData);
 
-                    const [lapsRes, statsRes] = await Promise.all([
+                    const [lapsRes, statsRes, notifRes] = await Promise.all([
                         fetchWithAuth(`/laps/?user_id=${userData.id}`),
-                        fetchWithAuth(`/stats/user/${userData.id}`)
+                        fetchWithAuth(`/stats/user/${userData.id}`),
+                        fetchWithAuth(`/notifications/`)
                     ]);
 
                     if (lapsRes.ok) setLaps(await lapsRes.json());
                     if (statsRes.ok) setStats(await statsRes.json());
+                    if (notifRes.ok) setNotifications(await notifRes.json());
                 } else {
                     router.push('/login');
                 }
@@ -47,6 +50,13 @@ export default function ProfilePage() {
         }
         loadData();
     }, [router]);
+
+    const handleMarkRead = async (id: number) => {
+        const res = await fetchWithAuth(`/notifications/${id}/read`, { method: 'POST' });
+        if (res.ok) {
+            setNotifications(prev => prev.map(n => n.id === id ? { ...n, is_read: true } : n));
+        }
+    };
 
     const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         if (!e.target.files?.[0]) return;
@@ -184,49 +194,61 @@ export default function ProfilePage() {
                 </div>
             </div>
 
-            {/* Password Change Section */}
-            <div className="card glass" style={{ marginBottom: '3rem' }}>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Lock size={18} color="var(--primary)" /> ALTERAR SENHA
-                </h3>
-                <form
-                    onSubmit={async (e) => {
-                        e.preventDefault();
-                        const old_password = (e.target as any).old.value;
-                        const new_password = (e.target as any).new.value;
-                        const confirm = (e.target as any).confirm.value;
+            {/* Achievements & Notifications */}
+            <div className="grid-main" style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '2rem', marginBottom: '3rem' }}>
+                <div className="card glass">
+                    <h3 style={{ fontSize: '1.25rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <Trophy size={20} color="gold" /> ACHIEVEMENTS & MEDALS
+                    </h3>
 
-                        if (new_password !== confirm) return toast.error("As senhas não coincidem");
+                    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
+                        <div style={{ padding: '1rem', background: 'var(--surface-alt)', borderRadius: '8px', border: '1px solid var(--border)', flex: 1, textAlign: 'center' }}>
+                            <div style={{ color: 'gold', fontWeight: 700, fontSize: '1.5rem' }}>{stats?.medals_count?.gold || 0}</div>
+                            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>GOLD</div>
+                        </div>
+                        <div style={{ padding: '1rem', background: 'var(--surface-alt)', borderRadius: '8px', border: '1px solid var(--border)', flex: 1, textAlign: 'center' }}>
+                            <div style={{ color: '#C0C0C0', fontWeight: 700, fontSize: '1.5rem' }}>{stats?.medals_count?.silver || 0}</div>
+                            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>SILVER</div>
+                        </div>
+                        <div style={{ padding: '1rem', background: 'var(--surface-alt)', borderRadius: '8px', border: '1px solid var(--border)', flex: 1, textAlign: 'center' }}>
+                            <div style={{ color: '#CD7F32', fontWeight: 700, fontSize: '1.5rem' }}>{stats?.medals_count?.bronze || 0}</div>
+                            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>BRONZE</div>
+                        </div>
+                    </div>
 
-                        const res = await fetchWithAuth('/auth/change-password', {
-                            method: 'POST',
-                            body: JSON.stringify({ old_password, new_password })
-                        });
+                    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                        {stats?.achievements?.map((ach: string) => (
+                            <div key={ach} style={{
+                                padding: '0.5rem 1rem', background: 'linear-gradient(45deg, var(--surface-alt), #2a2a2e)',
+                                border: '1px solid gold', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 700, color: 'gold'
+                            }}>
+                                {ach}
+                            </div>
+                        ))}
+                    </div>
+                </div>
 
-                        if (res.ok) {
-                            toast.success("Senha atualizada!");
-                            (e.target as any).reset();
-                        } else {
-                            const data = await res.json();
-                            toast.error(data.detail || "Erro ao mudar senha");
-                        }
-                    }}
-                    style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', alignItems: 'end' }}
-                >
-                    <div>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>SENHA ATUAL</label>
-                        <input name="old" type="password" required style={{ width: '100%', padding: '0.8rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px' }} />
+                <div className="card glass" style={{ maxHeight: '300px', overflowY: 'auto' }}>
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <Bell size={18} color="var(--primary)" /> NOTIFICATIONS
+                    </h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                        {notifications.length === 0 ? (
+                            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>No new messages.</p>
+                        ) : (
+                            notifications.map(n => (
+                                <div key={n.id} style={{
+                                    padding: '0.75rem', background: n.is_read ? 'transparent' : 'rgba(255,255,255,0.02)',
+                                    borderLeft: `2px solid ${n.is_read ? 'var(--border)' : 'var(--primary)'}`, borderRadius: '4px',
+                                    cursor: 'pointer'
+                                }} onClick={() => handleMarkRead(n.id)}>
+                                    <div style={{ fontSize: '0.8rem', fontWeight: 700 }}>{n.title}</div>
+                                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{n.content}</div>
+                                </div>
+                            ))
+                        )}
                     </div>
-                    <div>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>NOVA SENHA</label>
-                        <input name="new" type="password" required style={{ width: '100%', padding: '0.8rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px' }} />
-                    </div>
-                    <div>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>CONFIRMAR NOVA SENHA</label>
-                        <input name="confirm" type="password" required style={{ width: '100%', padding: '0.8rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px' }} />
-                    </div>
-                    <button type="submit" className="btn-primary">ATUALIZAR SENHA</button>
-                </form>
+                </div>
             </div>
 
             <div className="grid-main" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem', minHeight: '400px' }}>

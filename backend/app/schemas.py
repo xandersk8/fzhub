@@ -150,7 +150,7 @@ class Lap(LapBase):
 
 class RankingEntry(BaseModel):
     rank: int
-    lap_id: int # Added
+    lap_id: int
     user_id: int
     username: str
     lap_time: int
@@ -160,8 +160,24 @@ class RankingEntry(BaseModel):
     track_name: Optional[str] = None
     track_layout: Optional[str] = None
     video_url: Optional[str] = None
-    status: str # New
+    status: str
     date: datetime
+    medal: Optional[str] = None # gold, silver, bronze
+    diff_to_first: Optional[str] = None
+
+# Notification Schemas
+class NotificationBase(BaseModel):
+    title: str
+    content: str
+    link: Optional[str] = None
+
+class Notification(NotificationBase):
+    id: int
+    is_read: bool
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
 
 # Stats Schemas
 class UserStats(BaseModel):
@@ -169,4 +185,6 @@ class UserStats(BaseModel):
     best_lap_time: Optional[int]
     favorite_track: Optional[str]
     favorite_car: Optional[str]
-    evolution_data: List[dict] # {date: str, time: int}
+    evolution_data: List[dict]
+    medals_count: dict = {"gold": 0, "silver": 0, "bronze": 0}
+    achievements: List[str] = []

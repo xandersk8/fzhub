@@ -19,6 +19,7 @@ export default function RankingsPage() {
     const [viewMode, setViewMode] = useState('global'); // 'global' or 'history'
     const [currentUser, setCurrentUser] = useState<any>(null);
     const [loading, setLoading] = useState(false);
+    const [videoOnly, setVideoOnly] = useState(false);
 
     useEffect(() => {
         async function init() {
@@ -81,15 +82,26 @@ export default function RankingsPage() {
         fetchData();
     }, [selectedTrack, selectedClass, currentUser, selectedGame]);
 
-    const filteredRankings = rankings.filter((entry: any) =>
-        (entry.car_make + " " + entry.car_model).toLowerCase().includes(carSearch.toLowerCase())
-    );
+    const filteredRankings = rankings.filter((entry: any) => {
+        const matchesSearch = (entry.car_make + " " + entry.car_model).toLowerCase().includes(carSearch.toLowerCase());
+        const matchesVideo = videoOnly ? entry.video_url : true;
+        return matchesSearch && matchesVideo;
+    });
 
-    const filteredHistory = myHistory.filter((lap: any) =>
-        (lap.car.make + " " + lap.car.model).toLowerCase().includes(carSearch.toLowerCase())
-    );
+    const filteredHistory = myHistory.filter((lap: any) => {
+        const matchesSearch = (lap.car.make + " " + lap.car.model).toLowerCase().includes(carSearch.toLowerCase());
+        const matchesVideo = videoOnly ? lap.video_url : true;
+        return matchesSearch && matchesVideo;
+    });
 
     const currentTrack = tracks.find((t: any) => t.id.toString() === selectedTrack) as any;
+
+    const getMedalColor = (medal: string) => {
+        if (medal === 'gold') return 'gold';
+        if (medal === 'silver') return '#C0C0C0';
+        if (medal === 'bronze') return '#CD7F32';
+        return 'transparent';
+    };
 
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '5rem' }}>
@@ -98,7 +110,7 @@ export default function RankingsPage() {
                     <h1 style={{ fontSize: '3.5rem', marginBottom: '0.5rem' }}>
                         {t('rank_title')}<span style={{ color: 'var(--primary)' }}>{t('rank_global')}</span>
                     </h1>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem' }}>Showing all drivers and all models across the circuit</p>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem' }}>Sincronizando registros da comunidade global</p>
                 </div>
             </div>
 
@@ -132,7 +144,7 @@ export default function RankingsPage() {
                             onChange={(e) => setSelectedClass(e.target.value)}
                             style={{ padding: '0.8rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px', minWidth: '120px' }}
                         >
-                            <option value="">All Classes</option>
+                            <option value="">Todas</option>
                             {classes.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
                         </select>
                     </div>
@@ -142,16 +154,31 @@ export default function RankingsPage() {
                             <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
                             <input
                                 type="text"
-                                placeholder="Filter model..."
+                                placeholder="Filtrar modelo..."
                                 value={carSearch}
                                 onChange={(e) => setCarSearch(e.target.value)}
                                 style={{ padding: '0.8rem 0.8rem 0.8rem 2.5rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px', width: '250px' }}
                             />
                         </div>
                     </div>
+
+                    {/* Video Filter Toggle */}
+                    <div style={{ alignSelf: 'flex-end', paddingBottom: '0.5rem' }}>
+                        <button
+                            onClick={() => setVideoOnly(!videoOnly)}
+                            style={{
+                                padding: '0.8rem 1.2rem', background: videoOnly ? 'rgba(255,0,0,0.1)' : 'var(--surface-alt)',
+                                border: videoOnly ? '1px solid #ff0000' : '1px solid var(--border)', color: videoOnly ? '#ff0000' : 'var(--text)',
+                                borderRadius: '4px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem',
+                                transition: 'all 0.2s'
+                            }}
+                        >
+                            <Youtube size={16} /> REPLAY CENTER {videoOnly && "ON"}
+                        </button>
+                    </div>
                 </div>
 
-                <div style={{ width: '300px' }}>
+                <div style={{ width: '300px' }} className="hide-mobile">
                     {selectedTrack !== '0' && currentTrack?.image_url ? (
                         <div style={{
                             width: '100%', height: '140px', borderRadius: '8px', overflow: 'hidden', border: '2px solid var(--border)',
@@ -165,7 +192,7 @@ export default function RankingsPage() {
                     ) : (
                         <div style={{ width: '100%', height: '140px', borderRadius: '8px', border: '2px dashed var(--border)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
                             <MapIcon size={24} style={{ marginBottom: '0.5rem', opacity: 0.3 }} />
-                            {selectedTrack === '0' ? 'GAME WIDE VIEW' : 'NO TRACK PHOTO'}
+                            {selectedTrack === '0' ? 'VISTA GLOBAL' : 'SEM MAPA'}
                         </div>
                     )}
                 </div>
@@ -176,14 +203,14 @@ export default function RankingsPage() {
                     onClick={() => setViewMode('global')}
                     style={{ padding: '1rem 2rem', background: 'transparent', border: 'none', color: viewMode === 'global' ? 'var(--primary)' : 'var(--text-muted)', borderBottom: viewMode === 'global' ? '3px solid var(--primary)' : 'none', cursor: 'pointer', fontWeight: 700, fontSize: '0.9rem' }}
                 >
-                    {t('rank_tab_leaderboard')}
+                    LEADERBOARD
                 </button>
                 {currentUser && (
                     <button
                         onClick={() => setViewMode('history')}
                         style={{ padding: '1rem 2rem', background: 'transparent', border: 'none', color: viewMode === 'history' ? 'var(--primary)' : 'var(--text-muted)', borderBottom: viewMode === 'history' ? '3px solid var(--primary)' : 'none', cursor: 'pointer', fontWeight: 700, fontSize: '0.9rem' }}
                     >
-                        {t('rank_tab_history')}
+                        MEU HISTÓRICO
                     </button>
                 )}
             </div>
@@ -193,11 +220,11 @@ export default function RankingsPage() {
                     <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                         <thead>
                             <tr style={{ background: 'var(--surface-alt)', borderBottom: '1px solid var(--border)' }}>
-                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{viewMode === 'global' ? t('rank_col_pos') : t('rank_col_date')}</th>
-                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_driver')}</th>
-                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_time')}</th>
-                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_car')}</th>
-                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('rank_col_date')}</th>
+                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>POS</th>
+                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>PILOTO</th>
+                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>TEMPO / DIFF</th>
+                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>CARRO</th>
+                                <th style={{ padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>DATA</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -208,17 +235,25 @@ export default function RankingsPage() {
                                     <tr><td colSpan={5} style={{ padding: '4rem', textAlign: 'center' }}>No records found.</td></tr>
                                 ) : filteredRankings.map((entry: any) => (
                                     <tr key={entry.lap_id} style={{ borderBottom: '1px solid var(--border)', background: entry.username === currentUser?.username ? 'rgba(255, 60, 60, 0.05)' : 'transparent' }}>
-                                        <td style={{ padding: '1.5rem', fontWeight: 700 }}>#{entry.rank}</td>
+                                        <td style={{ padding: '1.5rem', fontWeight: 700 }}>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                                {entry.medal && <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: getMedalColor(entry.medal), boxShadow: `0 0 10px ${getMedalColor(entry.medal)}` }} />}
+                                                #{entry.rank}
+                                            </div>
+                                        </td>
                                         <td style={{ padding: '1.5rem' }}>
                                             <Link href={`/profile/${entry.user_id}`} style={{ color: 'inherit', fontWeight: 600, textDecoration: 'none' }}>
                                                 {entry.username.toUpperCase()}
                                             </Link>
                                         </td>
-                                        <td style={{ padding: '1.5rem', color: 'var(--accent)', fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
-                                            <Link href={`/laps/${entry.lap_id}`} style={{ color: 'inherit', display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-                                                {entry.lap_time_str}
-                                                {entry.status === 'validated' && <CheckCircle size={16} color="#4caf50" />}
-                                                {(entry as any).video_url && <Youtube size={16} color="#ff0000" />}
+                                        <td style={{ padding: '1.5rem' }}>
+                                            <Link href={`/laps/${entry.lap_id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                                                <div style={{ color: 'var(--accent)', fontFamily: 'var(--font-display)', fontSize: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                                    {entry.lap_time_str}
+                                                    {entry.status === 'validated' && <CheckCircle size={14} color="#4caf50" />}
+                                                    {entry.video_url && <Youtube size={14} color="#ff0000" />}
+                                                </div>
+                                                {entry.diff_to_first && <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{entry.diff_to_first} do líder</div>}
                                             </Link>
                                         </td>
                                         <td style={{ padding: '1.5rem' }}>

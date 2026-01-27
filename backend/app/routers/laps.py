@@ -143,6 +143,23 @@ def create_lap(
         status="pending"
     )
     db.add(db_lap)
+    
+    # Notification logic: check if this beats someone
+    # Simple check for now: did you beat the previous best?
+    previous_best = db.query(models.Lap).filter(
+        models.Lap.track_id == lap.track_id,
+        models.Lap.class_id == lap.class_id,
+    ).order_by(models.Lap.lap_time.asc()).first()
+
+    if previous_best and lap.lap_time < previous_best.lap_time and previous_best.user_id != current_user.id:
+        # Create notification for previous record holder
+        db.add(models.Notification(
+            user_id=previous_best.user_id,
+            title="🏁 Recorde Batido!",
+            content=f"{current_user.username} superou seu tempo em {track.name}!",
+            link=f"/rankings?track_id={track.id}"
+        ))
+
     db.commit()
     db.refresh(db_lap)
     return db_lap
@@ -193,10 +210,31 @@ def get_rankings(
         
     results = query.order_by(models.Lap.lap_time.asc()).limit(200).all()
     
+    first_place_time = results[0][0].lap_time if results else 0
+    total_results = len(results)
+    
     rankings = []
     for idx, (lap, username) in enumerate(results):
+        rank = idx + 1
+        
+        # Calculate Medal
+        medal = None
+        if rank == 1: medal = "gold"
+        elif rank <= max(2, total_results * 0.1): medal = "gold"
+        elif rank <= max(3, total_results * 0.3): medal = "silver"
+        elif rank <= max(10, total_results * 0.6): medal = "bronze"
+        
+        # Calculate Diff
+        diff_str = None
+        if rank > 1:
+            diff_ms = lap.lap_time - first_place_time
+            # Format diff nicely (+0.234)
+            d_sec = diff_ms // 1000
+            d_ms = diff_ms % 1000
+            diff_str = f"+{d_sec}.{d_ms:03d}s"
+
         rankings.append(schemas.RankingEntry(
-            rank=idx + 1,
+            rank=rank,
             lap_id=lap.id,
             user_id=lap.user_id,
             username=username,
@@ -208,7 +246,9 @@ def get_rankings(
             track_layout=lap.track.layout,
             video_url=lap.video_url,
             status=lap.status,
-            date=lap.date
+            date=lap.date,
+            medal=medal,
+            diff_to_first=diff_str
         ))
         
     return rankings

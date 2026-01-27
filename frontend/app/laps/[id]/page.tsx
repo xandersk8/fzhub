@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { fetchWithAuth, API_URL } from '@/lib/api';
-import { MessageSquare, Car, Map, User, Send, CheckCircle, AlertTriangle, ThumbsUp, Flag, Youtube, Clock, Trash2, Star } from 'lucide-react';
+import { MessageSquare, Car, Map, User, Send, CheckCircle, AlertTriangle, ThumbsUp, Flag, Youtube, Clock, Trash2, Star, Zap } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useLanguage } from '@/components/LanguageContext';
 
@@ -15,6 +15,7 @@ export default function LapDetailPage() {
     const [currentUser, setCurrentUser] = useState<any>(null);
     const [isAdmin, setIsAdmin] = useState(false);
     const [loading, setLoading] = useState(true);
+    const [trackBest, setTrackBest] = useState<any>(null);
     const [error, setError] = useState('');
     const router = useRouter();
 
@@ -22,7 +23,15 @@ export default function LapDetailPage() {
         try {
             const res = await fetch(`${API_URL}/laps/${id}`);
             if (res.ok) {
-                setLap(await res.json());
+                const lapData = await res.json();
+                setLap(lapData);
+
+                // Fetch best time for comparison (Ghost Duel)
+                const rankRes = await fetch(`${API_URL}/laps/rankings?track_id=${lapData.track_id}&class_id=${lapData.class_id}`);
+                if (rankRes.ok) {
+                    const rankings = await rankRes.json();
+                    if (rankings.length > 0) setTrackBest(rankings[0]);
+                }
             } else {
                 setError('Lap not found');
             }
@@ -225,6 +234,28 @@ export default function LapDetailPage() {
                                 <Flag size={18} /> REPORT ({lap.reports_count})
                             </button>
                         </div>
+
+                        {/* Ghost Duel Logic */}
+                        {trackBest && trackBest.lap_id !== lap.id && (
+                            <div style={{ padding: '1.5rem', background: 'rgba(0, 242, 255, 0.05)', borderRadius: '4px', border: '1px solid var(--accent)', marginBottom: '2rem' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+                                    <Zap size={18} color="var(--accent)" />
+                                    <h4 style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--accent)' }}>GHOST DUEL / COMPARATIVO</h4>
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                    <div>
+                                        <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>LÍDER ATUAL</div>
+                                        <div style={{ fontWeight: 700 }}>{trackBest.username.toUpperCase()}</div>
+                                    </div>
+                                    <div style={{ textAlign: 'right' }}>
+                                        <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>DIFERENÇA</div>
+                                        <div style={{ fontSize: '1.2rem', fontFamily: 'var(--font-display)', color: 'var(--primary)' }}>
+                                            +{((lap.lap_time - trackBest.lap_time) / 1000).toFixed(3)}s
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
 
                         {lap.notes && (
                             <div style={{ padding: '1.5rem', background: 'var(--surface-alt)', borderRadius: '4px' }}>
