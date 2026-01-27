@@ -4,10 +4,12 @@ from fastapi.staticfiles import StaticFiles
 import os
 from .database import engine, Base
 from .seeder import seed_data
+from .migrate import migrate
 from .routers import auth, laps, metadata, comments, stats, votes, admin, notifications
 
-# Create tables and seed data on startup
+# Create tables and run migrations on startup
 Base.metadata.create_all(bind=engine)
+migrate()
 seed_data()
 
 app = FastAPI(title="Forza Time Attack Hub API")
