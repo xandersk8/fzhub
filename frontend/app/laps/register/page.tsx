@@ -28,6 +28,8 @@ export default function RegisterLapPage() {
     });
 
     const [screenshot, setScreenshot] = useState<File | null>(null);
+    const [carSearch, setCarSearch] = useState('');
+    const [trackSearch, setTrackSearch] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -170,6 +172,13 @@ export default function RegisterLapPage() {
 
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.75rem', fontWeight: 700 }}>{t('rank_filter_track')}</label>
+                                    <input
+                                        type="text"
+                                        value={trackSearch}
+                                        onChange={(e) => setTrackSearch(e.target.value)}
+                                        placeholder="Buscar pista... (ex.: Suzuka, Nordschleife)"
+                                        style={{ width: '100%', padding: '0.7rem 0.8rem', marginBottom: '0.5rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px' }}
+                                    />
                                     <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
                                         <select
                                             value={formData.track_id}
@@ -178,7 +187,7 @@ export default function RegisterLapPage() {
                                             required
                                         >
                                             <option value="">Select Track</option>
-                                            {tracks.map((t: any) => <option key={t.id} value={t.id}>{t.name} ({t.layout})</option>)}
+                                            {tracks.filter((t: any) => `${t.name} ${t.layout}`.toLowerCase().includes(trackSearch.toLowerCase())).map((t: any) => <option key={t.id} value={t.id}>{t.name} ({t.layout})</option>)}
                                         </select>
 
                                         {/* Track Map Preview */}
@@ -204,6 +213,13 @@ export default function RegisterLapPage() {
                                 <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem' }}>
                                     <div>
                                         <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.75rem', fontWeight: 700 }}>CAR</label>
+                                        <input
+                                            type="text"
+                                            value={carSearch}
+                                            onChange={(e) => setCarSearch(e.target.value)}
+                                            placeholder="Buscar carro... (ex.: BMW M3, Ferrari)"
+                                            style={{ width: '100%', padding: '0.7rem 0.8rem', marginBottom: '0.5rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px' }}
+                                        />
                                         <select
                                             value={formData.car_id}
                                             onChange={(e) => setFormData({ ...formData, car_id: e.target.value })}
@@ -211,7 +227,7 @@ export default function RegisterLapPage() {
                                             required
                                         >
                                             <option value="">Select Car</option>
-                                            {cars.map((c: any) => <option key={c.id} value={c.id}>{c.make} {c.model}</option>)}
+                                            {cars.filter((c: any) => `${c.make} ${c.model}`.toLowerCase().includes(carSearch.toLowerCase())).map((c: any) => <option key={c.id} value={c.id}>{c.make} {c.model}</option>)}
                                         </select>
                                     </div>
                                     <div>

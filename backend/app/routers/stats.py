@@ -95,15 +95,21 @@ def get_user_stats(user_id: int, db: Session = Depends(database.get_db)):
 @router.get("/global", response_model=dict)
 def get_global_stats(db: Session = Depends(database.get_db)):
     total_laps = db.query(models.Lap).count()
+    validated_laps = db.query(models.Lap).filter(models.Lap.status == "validated").count()
     total_drivers = db.query(models.User).count()
     total_games = db.query(models.Game).count()
-    
+    total_cars = db.query(models.Car).count()
+    total_tracks = db.query(models.Track).count()
+
     # Get fastest lap overall
     fastest_lap = db.query(models.Lap).order_by(models.Lap.lap_time.asc()).first()
-    
+
     return {
         "total_laps": total_laps,
+        "validated_laps": validated_laps,
         "total_drivers": total_drivers,
         "total_games": total_games,
+        "total_cars": total_cars,
+        "total_tracks": total_tracks,
         "fastest_driver": fastest_lap.user.username if fastest_lap else "N/A"
     }

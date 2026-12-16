@@ -1,16 +1,33 @@
+import json
+import os
+
 from .database import SessionLocal, engine
 from . import models, auth
 
+
+def _load_fm4_catalog():
+    """Catálogo completo do FM4 (carros e pistas) em app/data/fm4.json."""
+    path = os.path.join(os.path.dirname(__file__), "data", "fm4.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        cars = [(c["make"], c["model"]) for c in data.get("cars", [])]
+        tracks = [(t["name"], t.get("layout") or "Full Circuit") for t in data.get("tracks", [])]
+        return cars, tracks
+    except (OSError, ValueError, KeyError, TypeError):
+        return [], []
+
+
 def seed_data():
     db = SessionLocal()
-    
+
     # Add Admin User
     admin = db.query(models.User).filter(models.User.username == "admin").first()
     if not admin:
         admin = models.User(
             username="admin",
             email="admin@fzhub.com",
-            hashed_password=auth.get_password_hash("admin123"),
+            hashed_password=auth.get_password_hash(os.getenv("ADMIN_PASSWORD", "admin123")),
             is_admin=True
         )
         db.add(admin)
@@ -18,7 +35,7 @@ def seed_data():
     else:
         admin.is_admin = True
         db.commit()
-    
+
     # Add Games (Organized by user request: Motorsport then Horizon)
     game_list = [
         "Forza Motorsport 4",
@@ -38,7 +55,7 @@ def seed_data():
             db.commit()
             db.refresh(g)
         games[gname] = g
-    
+
     f4 = games["Forza Motorsport 4"]
     f5 = games["Forza Motorsport 5"]
     f6 = games["Forza Motorsport 6"]
@@ -47,45 +64,40 @@ def seed_data():
     fh4 = games["Forza Horizon 4"]
     fh5 = games["Forza Horizon 5"]
 
-    # Add Classes
-    classes = ["D", "C", "B", "A", "S", "R3", "R2", "R1", "X", "PI 100-999"]
+    # Add Classes (FM4: F, E, D, C, B, A, S, R3, R2, R1, X)
+    classes = ["F", "E", "D", "C", "B", "A", "S", "R3", "R2", "R1", "X", "PI 100-999"]
     for class_name in classes:
         if not db.query(models.CarClass).filter(models.CarClass.name == class_name).first():
             db.add(models.CarClass(name=class_name))
-    
-    # Add Tracks for FM4
-    fm4_tracks = [
-        ("Suzuka Circuit", "Full Circuit"),
-        ("Nürburgring Nordschleife", "Full Circuit"),
-        ("Mazda Raceway Laguna Seca", "Full Circuit"),
-        ("Tsukuba Circuit", "Full Circuit"),
-        ("Mugello Circuit", "Full Circuit"),
-        ("Mount Panorama Circuit", "Bathurst"),
-        ("Silverstone Circuit", "Grand Prix Circuit"),
-        ("Circuit de la Sarthe", "Full Circuit"),
-        ("Hockenheimring", "Full Circuit"),
-        ("Road Atlanta", "Full Circuit"),
-        ("Maple Valley Raceway", "Full Circuit"),
-        ("Bernese Alps", "Festival Circuit"),
-        ("Camino Viejo de Montserrat", "Full Circuit"),
-        ("Iberian International Circuit", "Full Circuit"),
-        ("Ladera Test Track", "Full Circuit"),
-        ("Infineon Raceway", "Full Circuit"),
-        ("Sebring International Raceway", "Full Circuit"),
-        ("Fujimi Kaido", "Full Circuit"),
-        ("Twin Ring Motegi", "Full Circuit"),
-        ("Indianapolis Motor Speedway", "Full Circuit"),
-        ("Road America", "Full Circuit"),
-    ]
-    
-    # Sort tracks alphabetically
-    fm4_tracks.sort()
+    db.commit()
 
-    for name, layout in fm4_tracks:
-        track = db.query(models.Track).filter(models.Track.name == name, models.Track.game_id == f4.id).first()
-        if not track:
-            db.add(models.Track(name=name, layout=layout, game_id=f4.id))
-            
+    # Catálogo completo do FM4
+    fm4_cars, fm4_tracks = _load_fm4_catalog()
+
+    if fm4_tracks:
+        existing = {
+            (t.name, t.layout)
+            for t in db.query(models.Track).filter(models.Track.game_id == f4.id).all()
+        }
+        for name, layout in sorted(set(fm4_tracks)):
+            if (name, layout) not in existing:
+                db.add(models.Track(name=name, layout=layout, game_id=f4.id))
+        db.commit()
+
+        # Remove pistas antigas do seed enxuto que não são do FM4
+        # (ex.: Mount Panorama) quando nada referencia a pista.
+        catalog_tracks = set(fm4_tracks)
+        for track in db.query(models.Track).filter(models.Track.game_id == f4.id).all():
+            if (track.name, track.layout) in catalog_tracks:
+                continue
+            referenced = (
+                db.query(models.Lap).filter(models.Lap.track_id == track.id).first()
+                or db.query(models.Event).filter(models.Event.track_id == track.id).first()
+            )
+            if not referenced:
+                db.delete(track)
+        db.commit()
+
     # Add iconic tracks for other games
     other_tracks = [
         ("Yas Marina", "Full", f5.id),
@@ -98,44 +110,42 @@ def seed_data():
         ("Edinburgh", "City Circuit", fh4.id),
         ("Horizon Mexico", "Goliath", fh5.id)
     ]
-    
+
     for name, layout, game_id in other_tracks:
-        if not db.query(models.Track).filter(models.Track.name == name, models.Track.game_id == game_id).first():
+        if not db.query(models.Track).filter(
+            models.Track.name == name,
+            models.Track.layout == layout,
+            models.Track.game_id == game_id,
+        ).first():
             db.add(models.Track(name=name, layout=layout, game_id=game_id))
-            
-    # Add Cars from FM4
-    fm4_cars = [
-        ("Ferrari", "F430"),
-        ("Lotus", "2-Eleven"),
-        ("Porsche", "997 RS"),
-        ("Audi", "R8 4.2"),
-        ("Corvette", "C6 Z06"),
-        ("Dodge", "Viper '03"),
-        ("Mercedes", "C63 '12"),
-        ("Bentley", "Cont SS"),
-        ("BMW", "M3 E92"),
-        ("Nissan", "GT-R R35"),
-        ("Mazda", "RX-7 FD"),
-        ("Toyota", "Supra RZ"),
-        ("Mitsubishi", "Lancer Evo X"),
-        ("Subaru", "Impreza STI '08"),
-        ("Ford", "GT '05"),
-        ("Lamborghini", "Murcielago LP670"),
-        ("Aston Martin", "DBS"),
-        ("McLaren", "MP4-12C"),
-        ("Pagani", "Zonda Cinque"),
-        ("Koenigsegg", "Agera"),
-    ]
-    
-    # Sort cars alphabetically by Make then Model
-    fm4_cars.sort()
-
-    for make, model in fm4_cars:
-        if not db.query(models.Car).filter(models.Car.make == make, models.Car.model == model, models.Car.game_id == f4.id).first():
-            db.add(models.Car(make=make, model=model, game_id=f4.id))
-
     db.commit()
+
+    if fm4_cars:
+        existing = {
+            (c.make, c.model)
+            for c in db.query(models.Car).filter(models.Car.game_id == f4.id).all()
+        }
+        for make, model in sorted(set(fm4_cars)):
+            if (make, model) not in existing:
+                db.add(models.Car(make=make, model=model, game_id=f4.id))
+        db.commit()
+
+        # Remove carros antigos do seed enxuto (nomes abreviados que
+        # duplicam o catálogo) quando nada referencia o carro.
+        catalog_cars = set(fm4_cars)
+        for car in db.query(models.Car).filter(models.Car.game_id == f4.id).all():
+            if (car.make, car.model) in catalog_cars:
+                continue
+            referenced = (
+                db.query(models.Lap).filter(models.Lap.car_id == car.id).first()
+                or db.query(models.GarageItem).filter(models.GarageItem.car_id == car.id).first()
+            )
+            if not referenced:
+                db.delete(car)
+        db.commit()
+
     db.close()
+
 
 if __name__ == "__main__":
     seed_data()
