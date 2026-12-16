@@ -7,3 +7,6 @@ __pycache__/
 dist/
 build/
 .vercel
+
+# Dados locais do Docker (banco SQLite e uploads)
+config/
