@@ -5,9 +5,9 @@ from .database import SessionLocal, engine
 from . import models, auth
 
 
-def _load_fm4_catalog():
-    """Catálogo completo do FM4 (carros e pistas) em app/data/fm4.json."""
-    path = os.path.join(os.path.dirname(__file__), "data", "fm4.json")
+def _load_catalog(filename):
+    """Carrega um catalogo (carros e pistas) de app/data/<filename>."""
+    path = os.path.join(os.path.dirname(__file__), "data", filename)
     try:
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
@@ -16,6 +16,16 @@ def _load_fm4_catalog():
         return cars, tracks
     except (OSError, ValueError, KeyError, TypeError):
         return [], []
+
+
+def _load_fm4_catalog():
+    """Catálogo completo do FM4 (carros e pistas) em app/data/fm4.json."""
+    return _load_catalog("fm4.json")
+
+
+def _load_fm6_catalog():
+    """Catálogo completo do FM6 (carros e pistas) em app/data/fm6.json."""
+    return _load_catalog("fm6.json")
 
 
 def seed_data():
@@ -102,8 +112,6 @@ def seed_data():
     other_tracks = [
         ("Yas Marina", "Full", f5.id),
         ("Prague", "Full", f5.id),
-        ("Circuit of the Americas", "Full", f6.id),
-        ("Rio de Janeiro", "Full", f6.id),
         ("Watkins Glen", "Full Circuit", f7.id),
         ("Dubai Autodrome", "Full", f7.id),
         ("Byron Bay", "Goliath", fh3.id),
@@ -134,6 +142,57 @@ def seed_data():
         # duplicam o catálogo) quando nada referencia o carro.
         catalog_cars = set(fm4_cars)
         for car in db.query(models.Car).filter(models.Car.game_id == f4.id).all():
+            if (car.make, car.model) in catalog_cars:
+                continue
+            referenced = (
+                db.query(models.Lap).filter(models.Lap.car_id == car.id).first()
+                or db.query(models.GarageItem).filter(models.GarageItem.car_id == car.id).first()
+            )
+            if not referenced:
+                db.delete(car)
+        db.commit()
+
+    # Catálogo completo do FM6
+    fm6_cars, fm6_tracks = _load_fm6_catalog()
+
+    if fm6_tracks:
+        existing = {
+            (t.name, t.layout)
+            for t in db.query(models.Track).filter(models.Track.game_id == f6.id).all()
+        }
+        for name, layout in sorted(set(fm6_tracks)):
+            if (name, layout) not in existing:
+                db.add(models.Track(name=name, layout=layout, game_id=f6.id))
+        db.commit()
+
+        # Remove pistas antigas do seed enxuto que não são do FM6
+        # (ex.: Circuit of the Americas/Full, Rio de Janeiro/Full) quando
+        # nada referencia a pista.
+        catalog_tracks = set(fm6_tracks)
+        for track in db.query(models.Track).filter(models.Track.game_id == f6.id).all():
+            if (track.name, track.layout) in catalog_tracks:
+                continue
+            referenced = (
+                db.query(models.Lap).filter(models.Lap.track_id == track.id).first()
+                or db.query(models.Event).filter(models.Event.track_id == track.id).first()
+            )
+            if not referenced:
+                db.delete(track)
+        db.commit()
+
+    if fm6_cars:
+        existing = {
+            (c.make, c.model)
+            for c in db.query(models.Car).filter(models.Car.game_id == f6.id).all()
+        }
+        for make, model in sorted(set(fm6_cars)):
+            if (make, model) not in existing:
+                db.add(models.Car(make=make, model=model, game_id=f6.id))
+        db.commit()
+
+        # Remove carros antigos do seed enxuto quando nada referencia o carro.
+        catalog_cars = set(fm6_cars)
+        for car in db.query(models.Car).filter(models.Car.game_id == f6.id).all():
             if (car.make, car.model) in catalog_cars:
                 continue
             referenced = (
