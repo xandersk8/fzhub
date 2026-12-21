@@ -1,0 +1,3838 @@
+{
+  "cars": [
+    {
+      "make": "Abarth",
+      "model": "1968 595 esseesse"
+    },
+    {
+      "make": "Abarth",
+      "model": "1980 Fiat 131"
+    },
+    {
+      "make": "Abarth",
+      "model": "2013 Punto SuperSport"
+    },
+    {
+      "make": "Abarth",
+      "model": "2016 695 Biposto"
+    },
+    {
+      "make": "Acura",
+      "model": "2001 Integra Type-R"
+    },
+    {
+      "make": "Acura",
+      "model": "2002 RSX Type-S"
+    },
+    {
+      "make": "Acura",
+      "model": "2017 NSX"
+    },
+    {
+      "make": "Acura",
+      "model": "2017 NSX ''Forza Edition''"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1932 8C 2300 Spider"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1934 P3"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1950 158"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1958 Giulietta Sprint Veloce"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1965 Giulia Sprint GTA Stradale"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1965 Giulia TZ2"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1968 33 Stradale"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1970 Montreal"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1986 GTV-6"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1986 Spider Quadrifoglio Verde"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1990 SZ Sprint Zagato"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1992 155 Q4"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "1992 Milano Quadrifoglio Verde"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "2007 8C Competizione"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "2011 Giulietta Quadrifoglio Verde"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "2014 4C"
+    },
+    {
+      "make": "Alfa Romeo",
+      "model": "2017 Giulia Quadrifoglio"
+    },
+    {
+      "make": "Alumi Craft",
+      "model": "2015 Class 10 Race Car"
+    },
+    {
+      "make": "AMC",
+      "model": "1970 Pacer X"
+    },
+    {
+      "make": "AMC",
+      "model": "1970 Rebel \"The Machine\""
+    },
+    {
+      "make": "AMC",
+      "model": "1971 Javelin AMX"
+    },
+    {
+      "make": "Ariel",
+      "model": "2013 Atom 500 V8"
+    },
+    {
+      "make": "Ariel",
+      "model": "2016 Nomad"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "1958 DBR1"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "1960 DB4 GT Zagato"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "1964 DB5"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "1977 V8 Vantage"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "1989 #18 Aston Martin AMR1"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "1998 V8 Vantage V600"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "2006 #007 Aston Martin Racing DBR9"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "2008 DBS"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "2010 One-77"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "2012 V12 Zagato"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "2012 Vanquish"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "2013 V12 Vantage S"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "2016 Vantage GT12"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "2016 Vulcan"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "2017 #7 Aston Martin Racing V12 Vantage GT3"
+    },
+    {
+      "make": "Aston Martin",
+      "model": "2017 DB11"
+    },
+    {
+      "make": "Audi",
+      "model": "1983 Sport quattro"
+    },
+    {
+      "make": "Audi",
+      "model": "1986 #2 Audi Sport quattro S1"
+    },
+    {
+      "make": "Audi",
+      "model": "1989 #4 Audi 90 quattro IMSA GTO"
+    },
+    {
+      "make": "Audi",
+      "model": "1995 RS 2 Avant"
+    },
+    {
+      "make": "Audi",
+      "model": "2001 RS 4 Avant"
+    },
+    {
+      "make": "Audi",
+      "model": "2003 RS 6"
+    },
+    {
+      "make": "Audi",
+      "model": "2004 S4"
+    },
+    {
+      "make": "Audi",
+      "model": "2006 RS 4"
+    },
+    {
+      "make": "Audi",
+      "model": "2009 Q7 V12 TDI"
+    },
+    {
+      "make": "Audi",
+      "model": "2009 RS 6"
+    },
+    {
+      "make": "Audi",
+      "model": "2010 TT RS Coupe"
+    },
+    {
+      "make": "Audi",
+      "model": "2011 #2 Audi Sport Team Joest R15++ TDI"
+    },
+    {
+      "make": "Audi",
+      "model": "2011 RS 3 Sportback"
+    },
+    {
+      "make": "Audi",
+      "model": "2011 RS 5 Coupé"
+    },
+    {
+      "make": "Audi",
+      "model": "2012 #1 Team Joest R18 e-tron quattro"
+    },
+    {
+      "make": "Audi",
+      "model": "2013 R8 Coupé V10 plus 5.2 FSI quattro"
+    },
+    {
+      "make": "Audi",
+      "model": "2013 RS 4 Avant"
+    },
+    {
+      "make": "Audi",
+      "model": "2013 RS 7 Sportback"
+    },
+    {
+      "make": "Audi",
+      "model": "2014 #2 Audi Team Joest R18 e-tron quattro"
+    },
+    {
+      "make": "Audi",
+      "model": "2014 #45 Flying Lizard Motorsports R8 LMS ultra"
+    },
+    {
+      "make": "Audi",
+      "model": "2014 #67 Rotek Racing S3 Saloon"
+    },
+    {
+      "make": "Audi",
+      "model": "2015 RS 6 Avant"
+    },
+    {
+      "make": "Audi",
+      "model": "2015 S1"
+    },
+    {
+      "make": "Audi",
+      "model": "2015 S3 Sedan"
+    },
+    {
+      "make": "Audi",
+      "model": "2015 TTS Coupé"
+    },
+    {
+      "make": "Audi",
+      "model": "2016 #17 Rotek Racing TT RS"
+    },
+    {
+      "make": "Audi",
+      "model": "2016 R8 V10 plus"
+    },
+    {
+      "make": "Audi",
+      "model": "2018 #1 Audi Sport RS 3 LMS"
+    },
+    {
+      "make": "Auto Union",
+      "model": "1939 Type D"
+    },
+    {
+      "make": "BAC",
+      "model": "2014 Mono"
+    },
+    {
+      "make": "Bentley",
+      "model": "2013 Continental GT Speed"
+    },
+    {
+      "make": "Bentley",
+      "model": "2015 EXP 10 Speed 6 Concept"
+    },
+    {
+      "make": "Bentley",
+      "model": "2016 Bentayga"
+    },
+    {
+      "make": "Bentley",
+      "model": "2017 #17A LIQUI MOLY M-Sport Continental GT3"
+    },
+    {
+      "make": "Bentley",
+      "model": "2017 Continental Supersports"
+    },
+    {
+      "make": "BMW",
+      "model": "1939 328"
+    },
+    {
+      "make": "BMW",
+      "model": "1957 Isetta 300 Export"
+    },
+    {
+      "make": "BMW",
+      "model": "1959 507"
+    },
+    {
+      "make": "BMW",
+      "model": "1973 2002 Turbo"
+    },
+    {
+      "make": "BMW",
+      "model": "1975 #25 BMW Motorsport 3.0 CSL"
+    },
+    {
+      "make": "BMW",
+      "model": "1979 #6 BMW Motorsport M1 Procar"
+    },
+    {
+      "make": "BMW",
+      "model": "1981 M1"
+    },
+    {
+      "make": "BMW",
+      "model": "1986 M635 CSi"
+    },
+    {
+      "make": "BMW",
+      "model": "1988 M5"
+    },
+    {
+      "make": "BMW",
+      "model": "1991 M3"
+    },
+    {
+      "make": "BMW",
+      "model": "1991 M3 ''Forza Edition''"
+    },
+    {
+      "make": "BMW",
+      "model": "1995 850CSi"
+    },
+    {
+      "make": "BMW",
+      "model": "1995 850CSi ''Forza Edition''"
+    },
+    {
+      "make": "BMW",
+      "model": "1995 M5"
+    },
+    {
+      "make": "BMW",
+      "model": "1997 M3"
+    },
+    {
+      "make": "BMW",
+      "model": "1997 M3 ''Forza Edition''"
+    },
+    {
+      "make": "BMW",
+      "model": "1999 #15 BMW Motorsport V12 LMR"
+    },
+    {
+      "make": "BMW",
+      "model": "1999 #16 BMW Motorsport V12 LMR"
+    },
+    {
+      "make": "BMW",
+      "model": "2000 323ti Sport"
+    },
+    {
+      "make": "BMW",
+      "model": "2000 Z8"
+    },
+    {
+      "make": "BMW",
+      "model": "2002 Z3 M Coupe"
+    },
+    {
+      "make": "BMW",
+      "model": "2003 M5"
+    },
+    {
+      "make": "BMW",
+      "model": "2005 M3"
+    },
+    {
+      "make": "BMW",
+      "model": "2008 M3"
+    },
+    {
+      "make": "BMW",
+      "model": "2008 Z4 M Coupe"
+    },
+    {
+      "make": "BMW",
+      "model": "2009 #92 Rahal Letterman Racing M3 GT2"
+    },
+    {
+      "make": "BMW",
+      "model": "2009 M5"
+    },
+    {
+      "make": "BMW",
+      "model": "2010 M6 Coupe"
+    },
+    {
+      "make": "BMW",
+      "model": "2011 1 Series M Coupe"
+    },
+    {
+      "make": "BMW",
+      "model": "2011 X5 M"
+    },
+    {
+      "make": "BMW",
+      "model": "2011 Z4 sDrive35is"
+    },
+    {
+      "make": "BMW",
+      "model": "2012 M5"
+    },
+    {
+      "make": "BMW",
+      "model": "2013 M6 Coupe"
+    },
+    {
+      "make": "BMW",
+      "model": "2014 #5 eBay Motors 125i M Sport"
+    },
+    {
+      "make": "BMW",
+      "model": "2014 #55 BMW Team RLL Z4 GTE"
+    },
+    {
+      "make": "BMW",
+      "model": "2014 #56 BMW Team RLL Z4 GTE"
+    },
+    {
+      "make": "BMW",
+      "model": "2014 M4 Coupe"
+    },
+    {
+      "make": "BMW",
+      "model": "2014 M4 Coupe ''Forza Edition''"
+    },
+    {
+      "make": "BMW",
+      "model": "2015 i8"
+    },
+    {
+      "make": "BMW",
+      "model": "2015 X6 M"
+    },
+    {
+      "make": "BMW",
+      "model": "2016 M2 Coupé"
+    },
+    {
+      "make": "BMW",
+      "model": "2016 M4 GTS"
+    },
+    {
+      "make": "BMW",
+      "model": "2017 #24 BMW Team RLL M6 GTLM"
+    },
+    {
+      "make": "BMW",
+      "model": "2018 #1 BMW M Motorsport M8 GTE"
+    },
+    {
+      "make": "Bowler",
+      "model": "2012 EXR-S"
+    },
+    {
+      "make": "Brabham",
+      "model": "1967 BT24"
+    },
+    {
+      "make": "Brabham",
+      "model": "1977 #8 Motor Racing Developments BT45B"
+    },
+    {
+      "make": "Bugatti",
+      "model": "1926 Type 35 C"
+    },
+    {
+      "make": "Bugatti",
+      "model": "1992 EB110 Super Sport"
+    },
+    {
+      "make": "Bugatti",
+      "model": "2011 Veyron Super Sport"
+    },
+    {
+      "make": "Bugatti",
+      "model": "2018 Chiron"
+    },
+    {
+      "make": "Buick",
+      "model": "1970 GSX"
+    },
+    {
+      "make": "Buick",
+      "model": "1987 Regal GNX"
+    },
+    {
+      "make": "Cadillac",
+      "model": "2011 CTS-V Coupe"
+    },
+    {
+      "make": "Cadillac",
+      "model": "2012 Escalade ESV"
+    },
+    {
+      "make": "Cadillac",
+      "model": "2012 Escalade ESV ''Forza Edition''"
+    },
+    {
+      "make": "Cadillac",
+      "model": "2013 XTS Limousine"
+    },
+    {
+      "make": "Cadillac",
+      "model": "2016 ATS-V"
+    },
+    {
+      "make": "Cadillac",
+      "model": "2016 ATS-V ''Forza Edition''"
+    },
+    {
+      "make": "Cadillac",
+      "model": "2016 CTS-V Sedan"
+    },
+    {
+      "make": "Caterham",
+      "model": "2013 Superlight R500"
+    },
+    {
+      "make": "Chaparral",
+      "model": "1966 #66 Chaparral Cars 2E"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1949 Fleetline Special ''Fast & Furious Edition''"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1953 Corvette"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1955 150 Utility Sedan"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1957 Bel Air"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1957 Bel Air ''Forza Edition''"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1960 Corvette"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1964 Impala Super Sport 409"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1964 Impala Super Sport 409 ''Forza Edition''"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1966 Corvette ''Fast & Furious Edition''"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1966 Nova Super Sport"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1967 Chevelle Super Sport 396"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1967 Corvette Stingray 427"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1969 Camaro Super Sport Coupe"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1969 Camaro Super Sport Coupe ''Forza Edition''"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1969 Nova Super Sport 396"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1970 Camaro Z28"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1970 Chevelle Super Sport 454"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1970 Chevelle Super Sport 454 ''Forza Edition''"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1970 Chevelle Super Sport Barrett-Jackson Edition"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1970 Corvette ZR-1"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1970 El Camino Super Sport 454"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1971 Vega GT"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1976 #76 Greenwood Corvette"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1979 Camaro Z28"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1988 Monte Carlo Super Sport"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1988 Monte Carlo Super Sport ''Forza Edition''"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1990 Camaro IROC-Z"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "1995 Corvette ZR-1"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2002 Camaro 35th Anniversary Super Sport"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2002 Corvette Z06"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2009 Corvette ZR1"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2010 #55 Level 5 Motorsports Oreca FLM09"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2010 #89 Intersport Racing Oreca FLM09"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2010 #99 Green Earth Team Gunnar Oreca FLM09"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2011 #4 Corvette Racing ZR1"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2012 Camaro ZL1"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2014 #3 Corvette Racing Corvette C7.R"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2014 #4 ROAL Motorsport RML Cruze TC1 WTCC"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2014 Super Sport"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2014 Super Sport ''Forza Edition''"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2015 #10 Konica Minolta Corvette Daytona Prototype"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2015 Corvette Z06"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2015 Corvette Z06 ''Forza Edition''"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2016 Camaro Super Sport"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2017 #2 Team Penske IndyCar"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2017 #24 Hendrick Motorsports KBB Super Sport"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2017 #24 Hendrick Motorsports Mountain Dew Super Sport"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2017 #24 Hendrick Motorsports NAPA Super Sport"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2017 #4 AJ Foyt Enterprises IndyCar"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2017 Camaro ZL1"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2017 Camaro ZL1 ''Forza Edition''"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2017 Colorado ZR2"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2019 #2 Team Penske Dallara"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2019 #22 Team Penske Dallara"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "2019 Corvette ZR1 Pace Car"
+    },
+    {
+      "make": "Chrysler",
+      "model": "1972 VH Valiant Charger R/T E49"
+    },
+    {
+      "make": "Chrysler",
+      "model": "2012 300 SRT8"
+    },
+    {
+      "make": "Citroen",
+      "model": "1970 Citroën 2CV"
+    },
+    {
+      "make": "Datsun",
+      "model": "1969 2000 Roadster"
+    },
+    {
+      "make": "Datsun",
+      "model": "1970 510"
+    },
+    {
+      "make": "Datsun",
+      "model": "1979 #33 Bob Sharp Racing 280ZX Turbo"
+    },
+    {
+      "make": "Dodge",
+      "model": "1967 Coronet W023"
+    },
+    {
+      "make": "Dodge",
+      "model": "1968 Charger ''Fast & Furious Edition''"
+    },
+    {
+      "make": "Dodge",
+      "model": "1968 Dart HEMI Super Stock"
+    },
+    {
+      "make": "Dodge",
+      "model": "1968 Dart HEMI Super Stock ''Forza Edition''"
+    },
+    {
+      "make": "Dodge",
+      "model": "1969 Charger Daytona HEMI"
+    },
+    {
+      "make": "Dodge",
+      "model": "1969 Charger Daytona HEMI ''Forza Edition''"
+    },
+    {
+      "make": "Dodge",
+      "model": "1969 Charger R/T"
+    },
+    {
+      "make": "Dodge",
+      "model": "1970 Challenger R/T"
+    },
+    {
+      "make": "Dodge",
+      "model": "1970 Coronet Super Bee"
+    },
+    {
+      "make": "Dodge",
+      "model": "1986 Shelby Omni GLHS"
+    },
+    {
+      "make": "Dodge",
+      "model": "1999 Viper GTS ACR"
+    },
+    {
+      "make": "Dodge",
+      "model": "2005 SRT-4 ACR"
+    },
+    {
+      "make": "Dodge",
+      "model": "2008 Viper SRT10 ACR"
+    },
+    {
+      "make": "Dodge",
+      "model": "2008 Viper SRT10 ACR ''Forza Edition''"
+    },
+    {
+      "make": "Dodge",
+      "model": "2012 Challenger SRT8 392"
+    },
+    {
+      "make": "Dodge",
+      "model": "2012 Charger SRT8"
+    },
+    {
+      "make": "Dodge",
+      "model": "2013 Dart GT"
+    },
+    {
+      "make": "Dodge",
+      "model": "2013 Dart GT ''Forza Edition''"
+    },
+    {
+      "make": "Dodge",
+      "model": "2014 #93 SRT Motorsports Viper GTS-R"
+    },
+    {
+      "make": "Dodge",
+      "model": "2015 Challenger SRT Hellcat"
+    },
+    {
+      "make": "Dodge",
+      "model": "2015 Charger SRT Hellcat"
+    },
+    {
+      "make": "Dodge",
+      "model": "2016 Viper ACR"
+    },
+    {
+      "make": "Dodge",
+      "model": "2018 Demon ''Fast & Furious Edition''"
+    },
+    {
+      "make": "Dodge",
+      "model": "2018 Durango SRT"
+    },
+    {
+      "make": "Donkervoort",
+      "model": "2013 D8 GTO"
+    },
+    {
+      "make": "Eagle",
+      "model": "1998 Talon TSi Turbo"
+    },
+    {
+      "make": "Eagle-Weslake",
+      "model": "1967 T1G"
+    },
+    {
+      "make": "Exomotive",
+      "model": "2018 Exocet Sport V8 XP-5"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1948 166 Inter Sport"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1948 166MM Barchetta"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1952 375"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1953 500 Mondial"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1957 250 California"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1957 250 Testa Rossa"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1962 250 GT Berlinetta Lusso"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1962 250 GTO"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1963 250LM"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1964 F-158 F1"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1967 #24 Ferrari Spa 330 P4"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1968 365 GTB/4"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1969 Dino 246 GT"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1971 #2 Ferrari Automobili 312 P"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1976 #1 Scuderia Ferrari 312 T2"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1982 #71 Ferrari France 512 BB/LM"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1982 #72 N.A.R.T. 512 BB/LM"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1984 288 GTO"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1987 F40"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1989 F40 Competizione"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1990 #1 Scuderia Ferrari 641"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1992 512 TR"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1994 F355 Berlinetta"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1995 F50"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1996 F50 GT"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1998 #12 Risi Competizione F333 SP"
+    },
+    {
+      "make": "Ferrari",
+      "model": "1998 #30 MOMO Doran Racing F333 SP"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2002 575M Maranello"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2002 Enzo Ferrari"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2003 360 Challenge Stradale"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2004 612 Scaglietti"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2007 430 Scuderia"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2008 California"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2009 458 Italia"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2010 599 GTO"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2010 599XX"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2011 #62 Risi Competizione 458 Italia GTC"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2011 FF"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2012 599XX Evolution"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2012 F12berlinetta"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2013 458 Speciale"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2013 LaFerrari"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2014 #51 AF Corse 458 Italia GTE"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2014 #62 Risi Competizione 458 Italia GTLM"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2014 California T"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2014 FXX K"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2015 488 GTB"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2015 F12tdf"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2017 812 Superfast"
+    },
+    {
+      "make": "Ferrari",
+      "model": "2017 GTC4Lusso"
+    },
+    {
+      "make": "Fiat",
+      "model": "1952 FIAT 8V Supersonic"
+    },
+    {
+      "make": "Fiat",
+      "model": "1969 FIAT Dino 2.4 Coupe"
+    },
+    {
+      "make": "Fiat",
+      "model": "1975 FIAT X1/9"
+    },
+    {
+      "make": "Fiat",
+      "model": "1980 FIAT 124 Sport Spider"
+    },
+    {
+      "make": "Fiat",
+      "model": "2017 FIAT 124 Spider Abarth"
+    },
+    {
+      "make": "Ford",
+      "model": "1932 Custom \"Double Down\""
+    },
+    {
+      "make": "Ford",
+      "model": "1932 De Luxe Five-Window Coupe"
+    },
+    {
+      "make": "Ford",
+      "model": "1932 Roadster \"Hula Girl\""
+    },
+    {
+      "make": "Ford",
+      "model": "1940 De Luxe Coupe"
+    },
+    {
+      "make": "Ford",
+      "model": "1946 Super Deluxe Station Wagon"
+    },
+    {
+      "make": "Ford",
+      "model": "1946 Super Deluxe Wagon ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "1956 F-100"
+    },
+    {
+      "make": "Ford",
+      "model": "1956 F-100 ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "1964 Fairlane Thunderbolt"
+    },
+    {
+      "make": "Ford",
+      "model": "1965 Mustang GT Coupe"
+    },
+    {
+      "make": "Ford",
+      "model": "1966 #2 GT40 Mk II Le Mans"
+    },
+    {
+      "make": "Ford",
+      "model": "1966 Lotus Cortina"
+    },
+    {
+      "make": "Ford",
+      "model": "1967 Falcon XR GT"
+    },
+    {
+      "make": "Ford",
+      "model": "1969 Brawner Hawk III"
+    },
+    {
+      "make": "Ford",
+      "model": "1969 Mustang Boss ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "1969 Mustang Boss 302"
+    },
+    {
+      "make": "Ford",
+      "model": "1971 Falcon XY GTHO Phase III"
+    },
+    {
+      "make": "Ford",
+      "model": "1971 Mustang Mach 1"
+    },
+    {
+      "make": "Ford",
+      "model": "1972 Falcon XA GT-HO"
+    },
+    {
+      "make": "Ford",
+      "model": "1973 Capri RS3100"
+    },
+    {
+      "make": "Ford",
+      "model": "1973 Escort RS1600"
+    },
+    {
+      "make": "Ford",
+      "model": "1973 XB Falcon GT"
+    },
+    {
+      "make": "Ford",
+      "model": "1975 Bronco"
+    },
+    {
+      "make": "Ford",
+      "model": "1975 Bronco Barrett-Jackson Edition"
+    },
+    {
+      "make": "Ford",
+      "model": "1977 Escort RS1800"
+    },
+    {
+      "make": "Ford",
+      "model": "1978 Mustang II King Cobra"
+    },
+    {
+      "make": "Ford",
+      "model": "1981 #2 Zakspeed Racing Capri Turbo"
+    },
+    {
+      "make": "Ford",
+      "model": "1981 #55 Liqui Moly equipe Capri Turbo"
+    },
+    {
+      "make": "Ford",
+      "model": "1981 Fiesta XR2"
+    },
+    {
+      "make": "Ford",
+      "model": "1981 Fiesta XR2 ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "1982 #6 Zakspeed Roush Mustang IMSA GT"
+    },
+    {
+      "make": "Ford",
+      "model": "1985 RS200 Evolution"
+    },
+    {
+      "make": "Ford",
+      "model": "1987 Sierra Cosworth RS500"
+    },
+    {
+      "make": "Ford",
+      "model": "1992 Escort RS Cosworth"
+    },
+    {
+      "make": "Ford",
+      "model": "1992 Escort RS Cosworth ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "1992 Falcon GT"
+    },
+    {
+      "make": "Ford",
+      "model": "1993 SVT Cobra R"
+    },
+    {
+      "make": "Ford",
+      "model": "1993 SVT Cobra R ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "1995 SVT Cobra R"
+    },
+    {
+      "make": "Ford",
+      "model": "2000 SVT Cobra R"
+    },
+    {
+      "make": "Ford",
+      "model": "2003 Focus RS"
+    },
+    {
+      "make": "Ford",
+      "model": "2005 GT"
+    },
+    {
+      "make": "Ford",
+      "model": "2007 Shelby GT500"
+    },
+    {
+      "make": "Ford",
+      "model": "2009 Focus RS"
+    },
+    {
+      "make": "Ford",
+      "model": "2010 Crown Victoria Police Interceptor"
+    },
+    {
+      "make": "Ford",
+      "model": "2011 F-150 SVT Raptor"
+    },
+    {
+      "make": "Ford",
+      "model": "2011 Transit SuperSportVan"
+    },
+    {
+      "make": "Ford",
+      "model": "2013 F-150 SVT Raptor Shelby"
+    },
+    {
+      "make": "Ford",
+      "model": "2013 Formula Ecoboost 200"
+    },
+    {
+      "make": "Ford",
+      "model": "2013 Shelby GT500"
+    },
+    {
+      "make": "Ford",
+      "model": "2014 #11 Rockstar F-150 Trophy Truck"
+    },
+    {
+      "make": "Ford",
+      "model": "2014 Fiesta ST"
+    },
+    {
+      "make": "Ford",
+      "model": "2014 FPV Limited Edition Pursuit Ute"
+    },
+    {
+      "make": "Ford",
+      "model": "2014 FPV Limited Edition Pursuit Ute ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "2014 Ranger T6 Rally Raid"
+    },
+    {
+      "make": "Ford",
+      "model": "2015 #02 Chip Ganassi Racing Riley Mk XXVI Daytona Prototype"
+    },
+    {
+      "make": "Ford",
+      "model": "2015 #17 Xbox Racing Ford Falcon FG X"
+    },
+    {
+      "make": "Ford",
+      "model": "2015 #5 Pepsi Max Crew PRA Falcon FG X"
+    },
+    {
+      "make": "Ford",
+      "model": "2015 Falcon GT F 351"
+    },
+    {
+      "make": "Ford",
+      "model": "2015 Falcon XR8"
+    },
+    {
+      "make": "Ford",
+      "model": "2015 Mustang GT"
+    },
+    {
+      "make": "Ford",
+      "model": "2016 #22 Team Penske Autotrader Fusion"
+    },
+    {
+      "make": "Ford",
+      "model": "2016 #22 Team Penske Duralast GT Fusion"
+    },
+    {
+      "make": "Ford",
+      "model": "2016 #22 Team Penske Pennzoil Fusion"
+    },
+    {
+      "make": "Ford",
+      "model": "2016 #55 Supercheap Falcon FG X"
+    },
+    {
+      "make": "Ford",
+      "model": "2016 #66 Ford Racing GT Le Mans"
+    },
+    {
+      "make": "Ford",
+      "model": "2016 Gymkhana 9 Focus RS RX"
+    },
+    {
+      "make": "Ford",
+      "model": "2016 Shelby GT350R"
+    },
+    {
+      "make": "Ford",
+      "model": "2016 Shelby GT350R ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "2017 #17 Shell V-Power Racing Team Falcon FG X"
+    },
+    {
+      "make": "Ford",
+      "model": "2017 F-150 Raptor"
+    },
+    {
+      "make": "Ford",
+      "model": "2017 F-150 Raptor ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "2017 F-150 Raptor ''Project Scorpio Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "2017 F-150 Raptor Race Truck"
+    },
+    {
+      "make": "Ford",
+      "model": "2017 Focus RS"
+    },
+    {
+      "make": "Ford",
+      "model": "2017 Focus RS ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "2017 GT"
+    },
+    {
+      "make": "Ford",
+      "model": "2017 GT ''Forza Edition''"
+    },
+    {
+      "make": "Ford",
+      "model": "2018 #25 Mustang RTR"
+    },
+    {
+      "make": "Ford",
+      "model": "2018 #88 Mustang RTR"
+    },
+    {
+      "make": "Ford",
+      "model": "2018 Mustang RTR Spec 5"
+    },
+    {
+      "make": "Formula Drift",
+      "model": "1989 #98 BMW 325i"
+    },
+    {
+      "make": "Formula Drift",
+      "model": "1995 #118 Nissan 240SX"
+    },
+    {
+      "make": "Formula Drift",
+      "model": "1996 #232 Nissan 240SX"
+    },
+    {
+      "make": "Formula Drift",
+      "model": "1997 #777 Nissan 240SX"
+    },
+    {
+      "make": "Formula Drift",
+      "model": "2006 #43 Dodge Viper SRT10"
+    },
+    {
+      "make": "Formula Drift",
+      "model": "2015 #13 Ford Mustang"
+    },
+    {
+      "make": "Formula Drift",
+      "model": "2016 #530 HSV Maloo Gen-F"
+    },
+    {
+      "make": "Formula E",
+      "model": "2015 #2 Virgin Racing VIR 01E"
+    },
+    {
+      "make": "Formula E",
+      "model": "2015 #21 Mahindra M2Electro"
+    },
+    {
+      "make": "Formula E",
+      "model": "2015 #23 Venturi 1"
+    },
+    {
+      "make": "Formula E",
+      "model": "2015 #6 Dragon Racing Spark SRT_01E"
+    },
+    {
+      "make": "Formula E",
+      "model": "2015 #99 NextEV TCR FE01"
+    },
+    {
+      "make": "Formula E",
+      "model": "2017 #11 ABT Schaeffler Audi Sport FE02"
+    },
+    {
+      "make": "Formula E",
+      "model": "2017 #28 MS Amlin Andretti ATEC-02"
+    },
+    {
+      "make": "Formula E",
+      "model": "2017 #33 Techeetah Z.E. 16"
+    },
+    {
+      "make": "Formula E",
+      "model": "2017 #47 Panasonic Jaguar Racing I-Type 1"
+    },
+    {
+      "make": "GMC",
+      "model": "1983 Vandura G-1500"
+    },
+    {
+      "make": "HDT",
+      "model": "1985 VK Commodore Group A"
+    },
+    {
+      "make": "Hennessey",
+      "model": "2012 Venom GT"
+    },
+    {
+      "make": "Holden",
+      "model": "1951 50-2106 FX Ute"
+    },
+    {
+      "make": "Holden",
+      "model": "1968 Monaro GTS 327"
+    },
+    {
+      "make": "Holden",
+      "model": "1973 HQ Monaro GTS 350"
+    },
+    {
+      "make": "Holden",
+      "model": "1974 Sandman HQ Panelvan"
+    },
+    {
+      "make": "Holden",
+      "model": "1977 Torana A9X"
+    },
+    {
+      "make": "Holden",
+      "model": "1977 Torana A9X ''Forza Edition''"
+    },
+    {
+      "make": "Holden",
+      "model": "1988 VL Commodore Group A SV"
+    },
+    {
+      "make": "Holden",
+      "model": "2009 HSV W427"
+    },
+    {
+      "make": "Holden",
+      "model": "2015 #14 Freightliner Racing VF Commodore"
+    },
+    {
+      "make": "Holden",
+      "model": "2015 #22 Holden Racing Team VF Commodore"
+    },
+    {
+      "make": "Holden",
+      "model": "2015 #97 Tekno Autosports VF Commodore"
+    },
+    {
+      "make": "Holden",
+      "model": "2016 #22 Sharkbite HRT VF Commodore"
+    },
+    {
+      "make": "Holden",
+      "model": "2017 #22 Walkinshaw Performance VF Commodore"
+    },
+    {
+      "make": "Honda",
+      "model": "1967 RA300"
+    },
+    {
+      "make": "Honda",
+      "model": "1970 S800"
+    },
+    {
+      "make": "Honda",
+      "model": "1984 Civic CRX Mugen"
+    },
+    {
+      "make": "Honda",
+      "model": "1986 Civic Si"
+    },
+    {
+      "make": "Honda",
+      "model": "1991 CR-X SiR"
+    },
+    {
+      "make": "Honda",
+      "model": "1992 NSX-R"
+    },
+    {
+      "make": "Honda",
+      "model": "1994 Prelude Si"
+    },
+    {
+      "make": "Honda",
+      "model": "1997 Civic Type R"
+    },
+    {
+      "make": "Honda",
+      "model": "1997 Civic Type R ''Forza Edition''"
+    },
+    {
+      "make": "Honda",
+      "model": "2000 Prelude Type SH"
+    },
+    {
+      "make": "Honda",
+      "model": "2004 Civic Type-R"
+    },
+    {
+      "make": "Honda",
+      "model": "2005 NSX-R"
+    },
+    {
+      "make": "Honda",
+      "model": "2007 Civic Type-R"
+    },
+    {
+      "make": "Honda",
+      "model": "2009 S2000 CR"
+    },
+    {
+      "make": "Honda",
+      "model": "2014 #2 Castrol Honda Civic WTCC"
+    },
+    {
+      "make": "Honda",
+      "model": "2014 #5 Zengo Motorsport Civic WTCC"
+    },
+    {
+      "make": "Honda",
+      "model": "2014 Civic Si"
+    },
+    {
+      "make": "Honda",
+      "model": "2015 Ridgeline Baja Trophy Truck"
+    },
+    {
+      "make": "Honda",
+      "model": "2016 Civic Type R"
+    },
+    {
+      "make": "Honda",
+      "model": "2016 Civic Type R ''Forza Edition''"
+    },
+    {
+      "make": "Honda",
+      "model": "2017 #5 Schmidt Peterson Motorsports IndyCar"
+    },
+    {
+      "make": "Honda",
+      "model": "2017 #9 Chip Ganassi Racing IndyCar"
+    },
+    {
+      "make": "Honda",
+      "model": "2018 Civic Type R"
+    },
+    {
+      "make": "Honda",
+      "model": "2018 Odyssey"
+    },
+    {
+      "make": "Honda",
+      "model": "2019 #15 Rahal Letterman Lanigan Racing Dallara"
+    },
+    {
+      "make": "Honda",
+      "model": "2019 #9 Chip Ganassi Racing Dallara"
+    },
+    {
+      "make": "Hoonigan",
+      "model": "1955 Chevrolet Belair"
+    },
+    {
+      "make": "Hoonigan",
+      "model": "1965 Ford \"Hoonicorn\" Mustang"
+    },
+    {
+      "make": "Hoonigan",
+      "model": "1972 Chevrolet \"Napalm Nova\""
+    },
+    {
+      "make": "Hoonigan",
+      "model": "1978 Ford Escort RS1800"
+    },
+    {
+      "make": "Hoonigan",
+      "model": "1991 Rauh-Welt Begriff Porsche 911 Turbo"
+    },
+    {
+      "make": "Hoonigan",
+      "model": "1992 Mazda RX-7 Twerkstallion"
+    },
+    {
+      "make": "Hoonigan",
+      "model": "2003 Holden Commodore Ute"
+    },
+    {
+      "make": "Hot Wheels",
+      "model": "1963 Volkswagen Beetle 50th Anniversary Original Version"
+    },
+    {
+      "make": "Hot Wheels",
+      "model": "1969 Chevrolet Camaro Super Sport Coupe 50th Anniversary Original Version"
+    },
+    {
+      "make": "Hot Wheels",
+      "model": "1969 Twin Mill"
+    },
+    {
+      "make": "Hot Wheels",
+      "model": "1970 Chevrolet Corvette ZR-1 50th Anniversary Original Version"
+    },
+    {
+      "make": "Hot Wheels",
+      "model": "2005 Ford Mustang"
+    },
+    {
+      "make": "Hot Wheels",
+      "model": "2011 Bone Shaker"
+    },
+    {
+      "make": "Hot Wheels",
+      "model": "2012 Rip Rod"
+    },
+    {
+      "make": "HSV",
+      "model": "1996 GTSR"
+    },
+    {
+      "make": "HSV",
+      "model": "2011 GTS"
+    },
+    {
+      "make": "HSV",
+      "model": "2014 Gen-F GTS"
+    },
+    {
+      "make": "HSV",
+      "model": "2014 Limited Edition Gen-F GTS Maloo"
+    },
+    {
+      "make": "Hummer",
+      "model": "2006 H1 Alpha"
+    },
+    {
+      "make": "Hyundai",
+      "model": "2013 Veloster Turbo"
+    },
+    {
+      "make": "Hyundai",
+      "model": "2019 Veloster N"
+    },
+    {
+      "make": "Hyundai",
+      "model": "2019 Veloster Turbo"
+    },
+    {
+      "make": "Infiniti",
+      "model": "2003 G35 Coupe"
+    },
+    {
+      "make": "Infiniti",
+      "model": "2012 IPL G Coupe"
+    },
+    {
+      "make": "Infiniti",
+      "model": "2014 Q50 Eau Rouge"
+    },
+    {
+      "make": "Infiniti",
+      "model": "2015 Q60 Concept"
+    },
+    {
+      "make": "International",
+      "model": "1970 Scout 800A"
+    },
+    {
+      "make": "Jaguar",
+      "model": "1954 XK 120 SE"
+    },
+    {
+      "make": "Jaguar",
+      "model": "1956 D-Type"
+    },
+    {
+      "make": "Jaguar",
+      "model": "1959 Mk II 3.8"
+    },
+    {
+      "make": "Jaguar",
+      "model": "1961 E-type S1"
+    },
+    {
+      "make": "Jaguar",
+      "model": "1983 #44 Group 44 XJR-5"
+    },
+    {
+      "make": "Jaguar",
+      "model": "1988 #1 Jaguar Racing XJR-9"
+    },
+    {
+      "make": "Jaguar",
+      "model": "1988 #60 Castrol Jaguar Racing XJR-9"
+    },
+    {
+      "make": "Jaguar",
+      "model": "1990 XJ-S"
+    },
+    {
+      "make": "Jaguar",
+      "model": "1993 XJ220"
+    },
+    {
+      "make": "Jaguar",
+      "model": "1993 XJ220 ''Forza Edition''"
+    },
+    {
+      "make": "Jaguar",
+      "model": "2012 XKR-S"
+    },
+    {
+      "make": "Jaguar",
+      "model": "2014 #14 Emil Frey GT3 Jaguar XK"
+    },
+    {
+      "make": "Jaguar",
+      "model": "2015 F-Type R Coupe"
+    },
+    {
+      "make": "Jaguar",
+      "model": "2015 F-Type R Coupe ''Fast & Furious Edition''"
+    },
+    {
+      "make": "Jaguar",
+      "model": "2015 XE-S"
+    },
+    {
+      "make": "Jaguar",
+      "model": "2015 XFR-S"
+    },
+    {
+      "make": "Jaguar",
+      "model": "2015 XKR-S GT"
+    },
+    {
+      "make": "Jaguar",
+      "model": "2016 F-TYPE Project 7"
+    },
+    {
+      "make": "Jaguar",
+      "model": "2016 F-Type Project 7 ''Forza Edition''"
+    },
+    {
+      "make": "Jaguar",
+      "model": "2017 F-Pace S"
+    },
+    {
+      "make": "Jeep",
+      "model": "1945 Willys MB"
+    },
+    {
+      "make": "Jeep",
+      "model": "1976 CJ5 Renegade"
+    },
+    {
+      "make": "Jeep",
+      "model": "1991 Grand Wagoneer"
+    },
+    {
+      "make": "Jeep",
+      "model": "2009 Grand Cherokee SRT8"
+    },
+    {
+      "make": "Jeep",
+      "model": "2012 Wrangler Rubicon"
+    },
+    {
+      "make": "Jeep",
+      "model": "2014 Grand Cherokee SRT"
+    },
+    {
+      "make": "Jeep",
+      "model": "2016 Trailcat"
+    },
+    {
+      "make": "Jeep",
+      "model": "2018 Grand Cherokee Trackhawk"
+    },
+    {
+      "make": "Kia",
+      "model": "2018 Stinger"
+    },
+    {
+      "make": "Koenigsegg",
+      "model": "2011 Agera"
+    },
+    {
+      "make": "Koenigsegg",
+      "model": "2015 One:1"
+    },
+    {
+      "make": "Koenigsegg",
+      "model": "2016 Regera"
+    },
+    {
+      "make": "KTM",
+      "model": "2013 X-Bow R"
+    },
+    {
+      "make": "KTM",
+      "model": "2018 #22 True Racing X-Bow GT4"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "1967 Miura P400"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "1986 LM 002"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "1988 Countach LP5000 QV"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "1988 Jalpa"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "1997 Diablo SV"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "1999 Diablo GTR"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2008 Reventón"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2010 Murciélago LP 670-4 SV"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2011 Gallardo LP 570-4 Superleggera"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2011 Sesto Elemento"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2012 Aventador LP 700-4"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2013 Veneno"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2014 #14 GMG Racing LP 570-4 Super Trofeo"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2014 #18 DragonSpeed Gallardo LP 570-4 Super Trofeo"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2014 Huracán LP 610-4"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2014 Urus"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2015 #63 Squadra Corse Huracán LP620-2 Super Trofeo"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2016 Aventador LP 750-4 SV"
+    },
+    {
+      "make": "Lamborghini",
+      "model": "2016 Centenario LP 770-4"
+    },
+    {
+      "make": "Lancia",
+      "model": "1968 Fulvia Coupé Rallye 1.6 HF"
+    },
+    {
+      "make": "Lancia",
+      "model": "1975 Stratos HF Group 4"
+    },
+    {
+      "make": "Lancia",
+      "model": "1975 Stratos HF Stradale"
+    },
+    {
+      "make": "Lancia",
+      "model": "1980 #31 Lancia Corse Beta Montecarlo Turbo"
+    },
+    {
+      "make": "Lancia",
+      "model": "1982 037 Stradale"
+    },
+    {
+      "make": "Lancia",
+      "model": "1985 Delta S4 Group B"
+    },
+    {
+      "make": "Lancia",
+      "model": "1986 Delta S4"
+    },
+    {
+      "make": "Lancia",
+      "model": "1992 Delta HF Integrale Evo"
+    },
+    {
+      "make": "Land Rover",
+      "model": "1972 Series III"
+    },
+    {
+      "make": "Land Rover",
+      "model": "1997 Defender 90"
+    },
+    {
+      "make": "Land Rover",
+      "model": "2012 Range Rover Supercharged"
+    },
+    {
+      "make": "Land Rover",
+      "model": "2015 Range Rover Sport SVR"
+    },
+    {
+      "make": "Lincoln",
+      "model": "2017 Continental"
+    },
+    {
+      "make": "Local Motors",
+      "model": "2014 Rally Fighter"
+    },
+    {
+      "make": "Local Motors",
+      "model": "2014 Rally Fighter ''Fast & Furious Edition''"
+    },
+    {
+      "make": "Lola",
+      "model": "1969 #10 Simoniz Special T163"
+    },
+    {
+      "make": "Lola",
+      "model": "1969 #6 Penske Sunoco T70 MkIIIB"
+    },
+    {
+      "make": "Lotus",
+      "model": "1956 Eleven"
+    },
+    {
+      "make": "Lotus",
+      "model": "1967 Type 49"
+    },
+    {
+      "make": "Lotus",
+      "model": "1971 Elan Sprint"
+    },
+    {
+      "make": "Lotus",
+      "model": "1976 #5 Team Lotus 77"
+    },
+    {
+      "make": "Lotus",
+      "model": "1997 Elise GT1"
+    },
+    {
+      "make": "Lotus",
+      "model": "1999 Elise Series 1 Sport 190"
+    },
+    {
+      "make": "Lotus",
+      "model": "2000 340R"
+    },
+    {
+      "make": "Lotus",
+      "model": "2002 Esprit V8"
+    },
+    {
+      "make": "Lotus",
+      "model": "2005 Elise 111S"
+    },
+    {
+      "make": "Lotus",
+      "model": "2009 2-Eleven"
+    },
+    {
+      "make": "Lotus",
+      "model": "2011 Evora S"
+    },
+    {
+      "make": "Lotus",
+      "model": "2012 Exige S"
+    },
+    {
+      "make": "Lotus",
+      "model": "2016 3-Eleven"
+    },
+    {
+      "make": "Maserati",
+      "model": "1939 8CTF"
+    },
+    {
+      "make": "Maserati",
+      "model": "1953 A6GCS/53 Pininfarina Berlinetta"
+    },
+    {
+      "make": "Maserati",
+      "model": "1957 250F"
+    },
+    {
+      "make": "Maserati",
+      "model": "1957 300 S"
+    },
+    {
+      "make": "Maserati",
+      "model": "1961 Tipo 61 Birdcage"
+    },
+    {
+      "make": "Maserati",
+      "model": "1997 Ghibli Cup"
+    },
+    {
+      "make": "Maserati",
+      "model": "2004 MC12"
+    },
+    {
+      "make": "Maserati",
+      "model": "2010 Gran Turismo S"
+    },
+    {
+      "make": "Maserati",
+      "model": "2010 Gran Turismo S ''Forza Edition''"
+    },
+    {
+      "make": "Maserati",
+      "model": "2014 #35 M.Calamia Swiss Team MC Trofeo"
+    },
+    {
+      "make": "Maserati",
+      "model": "2014 Ghibli S"
+    },
+    {
+      "make": "Maserati",
+      "model": "2017 Levante S"
+    },
+    {
+      "make": "Mazda",
+      "model": "1972 Cosmo 110S Series II"
+    },
+    {
+      "make": "Mazda",
+      "model": "1973 RX-3"
+    },
+    {
+      "make": "Mazda",
+      "model": "1985 RX-7 GSL-SE"
+    },
+    {
+      "make": "Mazda",
+      "model": "1990 MX-5 Miata"
+    },
+    {
+      "make": "Mazda",
+      "model": "1990 Savanna RX-7"
+    },
+    {
+      "make": "Mazda",
+      "model": "1991 #18 Mazdaspeed 787B"
+    },
+    {
+      "make": "Mazda",
+      "model": "1991 #55 Mazda 787B"
+    },
+    {
+      "make": "Mazda",
+      "model": "1991 #62 Mazda Motorsport RX-7"
+    },
+    {
+      "make": "Mazda",
+      "model": "1994 MX-5 Miata"
+    },
+    {
+      "make": "Mazda",
+      "model": "1997 RX-7"
+    },
+    {
+      "make": "Mazda",
+      "model": "2005 Mazdaspeed MX-5"
+    },
+    {
+      "make": "Mazda",
+      "model": "2010 #16 Mazda Racing B09/86"
+    },
+    {
+      "make": "Mazda",
+      "model": "2010 Mazdaspeed 3"
+    },
+    {
+      "make": "Mazda",
+      "model": "2010 MX-5 Super20"
+    },
+    {
+      "make": "Mazda",
+      "model": "2011 RX-8 R3"
+    },
+    {
+      "make": "Mazda",
+      "model": "2013 MX-5"
+    },
+    {
+      "make": "Mazda",
+      "model": "2013 MX-5 Cup"
+    },
+    {
+      "make": "Mazda",
+      "model": "2014 #70 SpeedSource Lola B12/80"
+    },
+    {
+      "make": "Mazda",
+      "model": "2015 Formula Mazda"
+    },
+    {
+      "make": "Mazda",
+      "model": "2016 MX-5"
+    },
+    {
+      "make": "Mazda",
+      "model": "2016 MX-5 ''Forza Edition''"
+    },
+    {
+      "make": "McLaren",
+      "model": "1966 M2B"
+    },
+    {
+      "make": "McLaren",
+      "model": "1969 #4 McLaren Cars M8B"
+    },
+    {
+      "make": "McLaren",
+      "model": "1976 #11 Team McLaren M23"
+    },
+    {
+      "make": "McLaren",
+      "model": "1988 #12 Honda McLaren MP4/4"
+    },
+    {
+      "make": "McLaren",
+      "model": "1993 F1"
+    },
+    {
+      "make": "McLaren",
+      "model": "1997 F1 GT"
+    },
+    {
+      "make": "McLaren",
+      "model": "2011 #59 McLaren GT 12C GT3"
+    },
+    {
+      "make": "McLaren",
+      "model": "2011 12C"
+    },
+    {
+      "make": "McLaren",
+      "model": "2013 P1"
+    },
+    {
+      "make": "McLaren",
+      "model": "2014 #60 Bhaitech 12C GT3"
+    },
+    {
+      "make": "McLaren",
+      "model": "2015 570S Coupé"
+    },
+    {
+      "make": "McLaren",
+      "model": "2015 650S Coupe"
+    },
+    {
+      "make": "McLaren",
+      "model": "2015 P1 GTR"
+    },
+    {
+      "make": "McLaren",
+      "model": "2018 720S"
+    },
+    {
+      "make": "McLaren",
+      "model": "2018 Senna"
+    },
+    {
+      "make": "Mercedes-AMG",
+      "model": "2015 GT S"
+    },
+    {
+      "make": "Mercedes-AMG",
+      "model": "2015 GT S ''Fast & Furious Edition''"
+    },
+    {
+      "make": "Mercedes-AMG",
+      "model": "2016 C 63 S Coupé"
+    },
+    {
+      "make": "Mercedes-AMG",
+      "model": "2016 C 63 S Coupé ''Forza Edition''"
+    },
+    {
+      "make": "Mercedes-AMG",
+      "model": "2017 GT R"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "1939 W154"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "1954 300 SL Coupé"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "1955 300 SLR"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "1967 280 SL"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "1972 300 SEL 6.3"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "1989 #63 Sauber-Mercedes C 9"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "1990 190E 2.5-16 Evolution II"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "1998 AMG CLK GTR"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2004 C 32 AMG"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2009 ML 63 AMG"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2009 SL 65 AMG Black Series"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2011 #35 Black Falcon SLS AMG GT3"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2011 SLS AMG"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2012 C 63 AMG Coupé Black Series"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2012 C 63 AMG Coupé Black Series ''Forza Edition''"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2012 SLK 55 AMG"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2013 A 45 AMG"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2013 A 45 AMG ''Forza Edition''"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2013 E 63 AMG"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2013 G 65 AMG"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2014 #84 HTP Motorsport SLS AMG GT3"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2015 #24 Tankpool24 Racing Truck"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2015 #9 Erebus Motorsport E63 AMG V8 Supercar"
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "2017 #33 Mac Tools Ciceley Motorsports A-Class (A45)"
+    },
+    {
+      "make": "Mercury",
+      "model": "1949 Coupe"
+    },
+    {
+      "make": "Mercury",
+      "model": "1970 Cougar Eliminator"
+    },
+    {
+      "make": "Mercury",
+      "model": "1990 #15 Whistler Radar Cougar XR-7"
+    },
+    {
+      "make": "Merkur",
+      "model": "1986 #11 MAC Tools XR4Ti"
+    },
+    {
+      "make": "Meyers",
+      "model": "1968 Manx"
+    },
+    {
+      "make": "MG",
+      "model": "1958 MGA Twin-Cam"
+    },
+    {
+      "make": "Mini",
+      "model": "1965 Cooper S"
+    },
+    {
+      "make": "Mini",
+      "model": "1965 Cooper S ''Forza Edition''"
+    },
+    {
+      "make": "Mini",
+      "model": "2009 MINI John Cooper Works"
+    },
+    {
+      "make": "Mini",
+      "model": "2012 John Cooper Works GP"
+    },
+    {
+      "make": "Mini",
+      "model": "2012 John Cooper Works GP ''Forza Edition''"
+    },
+    {
+      "make": "Mini",
+      "model": "2014 MINI X-Raid All4 Racing Countryman"
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "1988 Starion ESI-R"
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "1992 Galant VR-4"
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "1995 Eclipse GSX"
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "1997 GTO"
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "1999 Lancer Evolution VI GSR"
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "2004 Lancer Evolution VIII MR"
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "2006 Lancer Evolution IX MR"
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "2008 Lancer Evolution X GSR"
+    },
+    {
+      "make": "Nissan",
+      "model": "1966 Silvia"
+    },
+    {
+      "make": "Nissan",
+      "model": "1967 R380 II"
+    },
+    {
+      "make": "Nissan",
+      "model": "1969 #21 Nissan Racing R382"
+    },
+    {
+      "make": "Nissan",
+      "model": "1969 Fairlady Z 432"
+    },
+    {
+      "make": "Nissan",
+      "model": "1971 Skyline 2000GT-R"
+    },
+    {
+      "make": "Nissan",
+      "model": "1973 Skyline H/T 2000GT-R"
+    },
+    {
+      "make": "Nissan",
+      "model": "1984 #11 Skyline Turbo Super Silhouette"
+    },
+    {
+      "make": "Nissan",
+      "model": "1984 #20 Coca-Cola Bluebird Super Silhouette"
+    },
+    {
+      "make": "Nissan",
+      "model": "1985 #83 Electramotive Engineering GTP ZX-Turbo"
+    },
+    {
+      "make": "Nissan",
+      "model": "1985 Safari Turbo"
+    },
+    {
+      "make": "Nissan",
+      "model": "1987 Skyline GTS-R"
+    },
+    {
+      "make": "Nissan",
+      "model": "1988 #33 Bob Sharp Racing 300ZX"
+    },
+    {
+      "make": "Nissan",
+      "model": "1991 #23 Nissan R91CP"
+    },
+    {
+      "make": "Nissan",
+      "model": "1992 Silvia Club K's"
+    },
+    {
+      "make": "Nissan",
+      "model": "1993 240SX SE"
+    },
+    {
+      "make": "Nissan",
+      "model": "1993 Skyline GT-R V-Spec"
+    },
+    {
+      "make": "Nissan",
+      "model": "1994 #75 Cunningham Racing 300ZX"
+    },
+    {
+      "make": "Nissan",
+      "model": "1994 Fairlady Z Version S Twin Turbo"
+    },
+    {
+      "make": "Nissan",
+      "model": "1994 Silvia K's"
+    },
+    {
+      "make": "Nissan",
+      "model": "1995 Nismo GT-R LM"
+    },
+    {
+      "make": "Nissan",
+      "model": "1997 Skyline GT-R V-Spec"
+    },
+    {
+      "make": "Nissan",
+      "model": "1998 R390"
+    },
+    {
+      "make": "Nissan",
+      "model": "1998 Silvia K's Aero"
+    },
+    {
+      "make": "Nissan",
+      "model": "2000 Silvia Spec-R"
+    },
+    {
+      "make": "Nissan",
+      "model": "2000 Silvia Spec-R ''Forza Edition''"
+    },
+    {
+      "make": "Nissan",
+      "model": "2002 Skyline GT-R V-Spec II"
+    },
+    {
+      "make": "Nissan",
+      "model": "2003 Fairlady Z"
+    },
+    {
+      "make": "Nissan",
+      "model": "2010 370Z"
+    },
+    {
+      "make": "Nissan",
+      "model": "2012 GT-R Black Edition"
+    },
+    {
+      "make": "Nissan",
+      "model": "2012 GT-R Black Edition ''Forza Edition''"
+    },
+    {
+      "make": "Nissan",
+      "model": "2014 Juke Nismo RS"
+    },
+    {
+      "make": "Nissan",
+      "model": "2015 #23 GT-R LM NISMO"
+    },
+    {
+      "make": "Nissan",
+      "model": "2015 #23 NISMO MOTUL AUTECH GT-R"
+    },
+    {
+      "make": "Nissan",
+      "model": "2015 IDx Nismo"
+    },
+    {
+      "make": "Nissan",
+      "model": "2016 TITAN Warrior Concept"
+    },
+    {
+      "make": "Nissan",
+      "model": "2017 #23 Nissan Motorsport Altima"
+    },
+    {
+      "make": "Nissan",
+      "model": "2017 #78 Nissan Motorsport Altima"
+    },
+    {
+      "make": "Nissan",
+      "model": "2017 GT-R"
+    },
+    {
+      "make": "Noble",
+      "model": "2010 M600"
+    },
+    {
+      "make": "Oldsmobile",
+      "model": "1969 Hurst/Olds 442"
+    },
+    {
+      "make": "Opel",
+      "model": "1968 GT"
+    },
+    {
+      "make": "Opel",
+      "model": "1979 Kadett C GT/E"
+    },
+    {
+      "make": "Opel",
+      "model": "1984 Manta 400"
+    },
+    {
+      "make": "Pagani",
+      "model": "2009 Zonda Cinque Roadster"
+    },
+    {
+      "make": "Pagani",
+      "model": "2010 Zonda R"
+    },
+    {
+      "make": "Pagani",
+      "model": "2012 Huayra"
+    },
+    {
+      "make": "Pagani",
+      "model": "2012 Huayra Totino's Edition 1"
+    },
+    {
+      "make": "Pagani",
+      "model": "2012 Huayra Totino's Edition 2"
+    },
+    {
+      "make": "Pagani",
+      "model": "2016 Huayra BC"
+    },
+    {
+      "make": "Penhall",
+      "model": "2011 The Cholla"
+    },
+    {
+      "make": "Peugeot",
+      "model": "1984 205 Turbo 16"
+    },
+    {
+      "make": "Peugeot",
+      "model": "1993 #3 Peugeot Talbot Sport 905 Evo 1C"
+    },
+    {
+      "make": "Peugeot",
+      "model": "2009 #9 Peugeot Sport Total 908"
+    },
+    {
+      "make": "Peugeot",
+      "model": "2011 #10 Matmut-Oreca 908"
+    },
+    {
+      "make": "Peugeot",
+      "model": "2011 308 GTI"
+    },
+    {
+      "make": "Plymouth",
+      "model": "1958 Fury"
+    },
+    {
+      "make": "Plymouth",
+      "model": "1959 Atomic Punk Bubbletop"
+    },
+    {
+      "make": "Plymouth",
+      "model": "1970 Hemi Cuda Convertible Barrett-Jackson Edition"
+    },
+    {
+      "make": "Plymouth",
+      "model": "1971 Cuda 426 Hemi"
+    },
+    {
+      "make": "Plymouth",
+      "model": "1971 GTX ''Fast & Furious Edition''"
+    },
+    {
+      "make": "Plymouth",
+      "model": "1971 GTX 426 HEMI"
+    },
+    {
+      "make": "Plymouth",
+      "model": "2000 Prowler"
+    },
+    {
+      "make": "Polaris",
+      "model": "2015 RZR XP 1000 EPS"
+    },
+    {
+      "make": "Pontiac",
+      "model": "1965 GTO"
+    },
+    {
+      "make": "Pontiac",
+      "model": "1969 Firebird Trans Am"
+    },
+    {
+      "make": "Pontiac",
+      "model": "1969 GTO Judge"
+    },
+    {
+      "make": "Pontiac",
+      "model": "1973 Firebird Trans Am SD-455"
+    },
+    {
+      "make": "Pontiac",
+      "model": "1977 Firebird Trans Am"
+    },
+    {
+      "make": "Pontiac",
+      "model": "1987 Firebird Trans Am GTA"
+    },
+    {
+      "make": "Pontiac",
+      "model": "1987 Firebird Trans Am GTA ''Forza Edition''"
+    },
+    {
+      "make": "Pontiac",
+      "model": "2002 Firebird Trans Am Ram Air"
+    },
+    {
+      "make": "Pontiac",
+      "model": "2009 G8 GXP"
+    },
+    {
+      "make": "Pontiac",
+      "model": "2009 Solstice GXP"
+    },
+    {
+      "make": "Porsche",
+      "model": "1955 550 Spyder"
+    },
+    {
+      "make": "Porsche",
+      "model": "1957 356A Speedster"
+    },
+    {
+      "make": "Porsche",
+      "model": "1960 718 RS 60"
+    },
+    {
+      "make": "Porsche",
+      "model": "1962 804"
+    },
+    {
+      "make": "Porsche",
+      "model": "1964 904 Carrera GTS"
+    },
+    {
+      "make": "Porsche",
+      "model": "1966 906 Carrera 6"
+    },
+    {
+      "make": "Porsche",
+      "model": "1970 914/6"
+    },
+    {
+      "make": "Porsche",
+      "model": "1971 #23 917/20"
+    },
+    {
+      "make": "Porsche",
+      "model": "1973 911 Carrera RS"
+    },
+    {
+      "make": "Porsche",
+      "model": "1973 917/30 Can-Am Spyder"
+    },
+    {
+      "make": "Porsche",
+      "model": "1978 #78 MOMO 935/78"
+    },
+    {
+      "make": "Porsche",
+      "model": "1980 924 Carrera GTS"
+    },
+    {
+      "make": "Porsche",
+      "model": "1982 911 Turbo 3.3"
+    },
+    {
+      "make": "Porsche",
+      "model": "1987 #17 Porsche AG 962C"
+    },
+    {
+      "make": "Porsche",
+      "model": "1987 959"
+    },
+    {
+      "make": "Porsche",
+      "model": "1988 #17 Porsche Dunlop 962C"
+    },
+    {
+      "make": "Porsche",
+      "model": "1989 944 Turbo"
+    },
+    {
+      "make": "Porsche",
+      "model": "1993 911 Turbo S Leichtbau"
+    },
+    {
+      "make": "Porsche",
+      "model": "1993 928 GTS"
+    },
+    {
+      "make": "Porsche",
+      "model": "1995 911 GT2"
+    },
+    {
+      "make": "Porsche",
+      "model": "1998 911 GT1 Strassenversion"
+    },
+    {
+      "make": "Porsche",
+      "model": "2003 Carrera GT"
+    },
+    {
+      "make": "Porsche",
+      "model": "2004 911 GT3"
+    },
+    {
+      "make": "Porsche",
+      "model": "2008 RS Spyder Evo"
+    },
+    {
+      "make": "Porsche",
+      "model": "2011 #45 Flying Lizard 911 GT3 RSR"
+    },
+    {
+      "make": "Porsche",
+      "model": "2012 911 GT2 RS"
+    },
+    {
+      "make": "Porsche",
+      "model": "2012 911 GT3 RS 4.0"
+    },
+    {
+      "make": "Porsche",
+      "model": "2012 Cayenne Turbo"
+    },
+    {
+      "make": "Porsche",
+      "model": "2014 911 Turbo S"
+    },
+    {
+      "make": "Porsche",
+      "model": "2014 918 Spyder"
+    },
+    {
+      "make": "Porsche",
+      "model": "2015 #19 Porsche Team 919 Hybrid"
+    },
+    {
+      "make": "Porsche",
+      "model": "2015 Macan Turbo"
+    },
+    {
+      "make": "Porsche",
+      "model": "2016 911 GT3 RS"
+    },
+    {
+      "make": "Porsche",
+      "model": "2016 Cayman GT4"
+    },
+    {
+      "make": "Porsche",
+      "model": "2017 #2 Porsche Team 919 Hybrid"
+    },
+    {
+      "make": "Porsche",
+      "model": "2017 #92 Porsche GT Team 911 RSR"
+    },
+    {
+      "make": "Porsche",
+      "model": "2017 Panamera Turbo"
+    },
+    {
+      "make": "Porsche",
+      "model": "2018 911 GT2 RS"
+    },
+    {
+      "make": "Porsche",
+      "model": "2018 Cayenne Turbo"
+    },
+    {
+      "make": "Porsche",
+      "model": "2019 #4 Porsche Motorsport 718 Cayman GT4 Clubsport"
+    },
+    {
+      "make": "Porsche",
+      "model": "2019 911 GT3 RS"
+    },
+    {
+      "make": "Radical",
+      "model": "2011 SR8 RX"
+    },
+    {
+      "make": "Radical",
+      "model": "2015 RXC Turbo"
+    },
+    {
+      "make": "Ram",
+      "model": "2013 Runner"
+    },
+    {
+      "make": "Ram",
+      "model": "2013 Runner ''Forza Edition''"
+    },
+    {
+      "make": "Ram",
+      "model": "2017 2500 Power Wagon"
+    },
+    {
+      "make": "Renault",
+      "model": "1973 Alpine A110s"
+    },
+    {
+      "make": "Renault",
+      "model": "1980 5 Turbo"
+    },
+    {
+      "make": "Renault",
+      "model": "1990 Alpine GTA Le Mans"
+    },
+    {
+      "make": "Renault",
+      "model": "1993 Clio Williams"
+    },
+    {
+      "make": "Renault",
+      "model": "2003 Clio V6"
+    },
+    {
+      "make": "Renault",
+      "model": "2010 Clio RS"
+    },
+    {
+      "make": "Renault",
+      "model": "2010 Megane RS 250"
+    },
+    {
+      "make": "Renault",
+      "model": "2013 Clio RS 200"
+    },
+    {
+      "make": "Renault",
+      "model": "2017 R.S.17"
+    },
+    {
+      "make": "RJ Anderson",
+      "model": "2016 #37 Polaris RZR-Rockstar Energy Pro 2 Truck"
+    },
+    {
+      "make": "Rolls-Royce",
+      "model": "2014 Wraith"
+    },
+    {
+      "make": "Rolls-Royce",
+      "model": "2016 Dawn"
+    },
+    {
+      "make": "Saleen",
+      "model": "1963 Shelby Monaco King Cobra"
+    },
+    {
+      "make": "Saleen",
+      "model": "1965 Shelby Cobra 427 S/C"
+    },
+    {
+      "make": "Saleen",
+      "model": "1965 Shelby Cobra Daytona Coupe"
+    },
+    {
+      "make": "Saleen",
+      "model": "2004 S7"
+    },
+    {
+      "make": "Spania",
+      "model": "2016 GTA GTA Spano"
+    },
+    {
+      "make": "SRT",
+      "model": "2013 #93 SRT Motorsport GTS-R"
+    },
+    {
+      "make": "SRT",
+      "model": "2013 Viper GTS"
+    },
+    {
+      "make": "Subaru",
+      "model": "1968 SUBARU 360"
+    },
+    {
+      "make": "Subaru",
+      "model": "1980 SUBARU BRAT GL"
+    },
+    {
+      "make": "Subaru",
+      "model": "1980 SUBARU BRAT GL ''Forza Edition''"
+    },
+    {
+      "make": "Subaru",
+      "model": "1990 SUBARU Legacy RS"
+    },
+    {
+      "make": "Subaru",
+      "model": "1996 SUBARU SVX"
+    },
+    {
+      "make": "Subaru",
+      "model": "1998 SUBARU Impreza 22B STi"
+    },
+    {
+      "make": "Subaru",
+      "model": "1998 SUBARU Impreza 22B STi ''Forza Edition''"
+    },
+    {
+      "make": "Subaru",
+      "model": "2004 SUBARU Impreza WRX STI"
+    },
+    {
+      "make": "Subaru",
+      "model": "2005 SUBARU Impreza WRX STI"
+    },
+    {
+      "make": "Subaru",
+      "model": "2005 SUBARU Legacy B4 2.0 GT"
+    },
+    {
+      "make": "Subaru",
+      "model": "2008 SUBARU Impreza WRX STI"
+    },
+    {
+      "make": "Subaru",
+      "model": "2011 SUBARU WRX STI"
+    },
+    {
+      "make": "Subaru",
+      "model": "2013 BRZ ''Forza Edition''"
+    },
+    {
+      "make": "Subaru",
+      "model": "2013 SUBARU BRZ"
+    },
+    {
+      "make": "Subaru",
+      "model": "2013 SUBARU BRZ ''Fast & Furious Edition''"
+    },
+    {
+      "make": "Subaru",
+      "model": "2015 SUBARU WRX STI"
+    },
+    {
+      "make": "Subaru",
+      "model": "2016 SUBARU #199 WRX STI VT15R Rally Car"
+    },
+    {
+      "make": "Subaru",
+      "model": "2016 SUBARU #75 WRX STI VT15R Rally Car"
+    },
+    {
+      "make": "Subaru",
+      "model": "2016 SUBARU WRX STI ''Fast & Furious Edition''"
+    },
+    {
+      "make": "Tamo",
+      "model": "2017 Racemo"
+    },
+    {
+      "make": "Toyota",
+      "model": "1992 #99 All American Racers Toyota Eagle Mk III"
+    },
+    {
+      "make": "Toyota",
+      "model": "1993 #1 T100 Baja Truck"
+    },
+    {
+      "make": "Toyota",
+      "model": "2007 Hilux Arctic Trucks AT38"
+    },
+    {
+      "make": "Toyota",
+      "model": "2016 #18 Joe Gibbs Racing M&M's Camry"
+    },
+    {
+      "make": "Toyota",
+      "model": "2016 #18 Joe Gibbs Racing Skittles Camry"
+    },
+    {
+      "make": "Toyota",
+      "model": "2016 #18 Joe Gibbs Racing Snickers Camry"
+    },
+    {
+      "make": "Toyota",
+      "model": "2016 Land Cruiser Arctic Trucks AT37"
+    },
+    {
+      "make": "TVR",
+      "model": "1998 Cerbera Speed 12"
+    },
+    {
+      "make": "TVR",
+      "model": "2005 Sagaris"
+    },
+    {
+      "make": "Ultima",
+      "model": "2015 Evolution Coupe 1020"
+    },
+    {
+      "make": "Vauxhall",
+      "model": "1990 Lotus Carlton"
+    },
+    {
+      "make": "Vauxhall",
+      "model": "2006 Astra VXR"
+    },
+    {
+      "make": "Vauxhall",
+      "model": "2009 Corsa VXR"
+    },
+    {
+      "make": "Vauxhall",
+      "model": "2012 Astra VXR"
+    },
+    {
+      "make": "Vauxhall",
+      "model": "2016 Corsa VXR"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1963 Beetle"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1963 Type 2 De Luxe"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1967 Karmann Ghia"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1967 Type 3 1600 L"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1970 #1107 Desert Dingo Racing Stock Bug"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1981 Scirocco S"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1984 Rabbit GTI"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1988 Scirocco 16v"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1992 Golf Gti 16v Mk2"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1995 Corrado VR6"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "1998 GTI VR6 Mk3"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "2003 Golf R32"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "2008 Touareg R50"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "2010 Golf R"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "2011 Scirocco R"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "2014 Golf R"
+    },
+    {
+      "make": "Volkswagen",
+      "model": "2015 Global RallyCross Beetle"
+    },
+    {
+      "make": "Volvo",
+      "model": "1967 123 GT"
+    },
+    {
+      "make": "Volvo",
+      "model": "1972 1800E"
+    },
+    {
+      "make": "Volvo",
+      "model": "1983 242 Turbo Evolution"
+    },
+    {
+      "make": "Volvo",
+      "model": "1997 850 R"
+    },
+    {
+      "make": "Volvo",
+      "model": "2014 #1 Volvo Polestar Racing S60 STCC"
+    },
+    {
+      "make": "Volvo",
+      "model": "2014 #13 Volvo Polestar Racing S60 STCC"
+    },
+    {
+      "make": "Volvo",
+      "model": "2015 S60 Polestar"
+    },
+    {
+      "make": "Volvo",
+      "model": "2015 V60 Polestar"
+    },
+    {
+      "make": "Volvo",
+      "model": "2017 XC90 R-Design"
+    },
+    {
+      "make": "VUHL",
+      "model": "2017 05RR"
+    },
+    {
+      "make": "W Motors",
+      "model": "2012 Lykan HyperSport"
+    },
+    {
+      "make": "Zenvo",
+      "model": "2016 ST1"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Autodromo Nazionale Monza",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Autodromo Nazionale Monza",
+      "layout": "Short Circuit"
+    },
+    {
+      "name": "Autodromo Nazionale Monza",
+      "layout": "Full Circuit Alt"
+    },
+    {
+      "name": "Bernese Alps",
+      "layout": "Festival Circuit"
+    },
+    {
+      "name": "Bernese Alps",
+      "layout": "Stadtplatz Circuit"
+    },
+    {
+      "name": "Bernese Alps",
+      "layout": "Club Circuit"
+    },
+    {
+      "name": "Bernese Alps",
+      "layout": "Festival Circuit (Reverse)"
+    },
+    {
+      "name": "Bernese Alps",
+      "layout": "Stadtplatz Circuit (Reverse)"
+    },
+    {
+      "name": "Bernese Alps",
+      "layout": "Club Circuit (Reverse)"
+    },
+    {
+      "name": "Brands Hatch",
+      "layout": "Grand Prix Circuit"
+    },
+    {
+      "name": "Brands Hatch",
+      "layout": "Indy Circuit"
+    },
+    {
+      "name": "Circuit de Catalunya",
+      "layout": "Grand Prix Circuit"
+    },
+    {
+      "name": "Circuit de Catalunya",
+      "layout": "National Circuit"
+    },
+    {
+      "name": "Circuit de Catalunya",
+      "layout": "School Circuit"
+    },
+    {
+      "name": "Circuit de Spa-Francorchamps",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Circuit of the Americas",
+      "layout": "Grand Prix Circuit"
+    },
+    {
+      "name": "Circuit of the Americas",
+      "layout": "West Route"
+    },
+    {
+      "name": "Circuit of the Americas",
+      "layout": "East Route"
+    },
+    {
+      "name": "Daytona International Speedway",
+      "layout": "Sports Car Circuit"
+    },
+    {
+      "name": "Daytona International Speedway",
+      "layout": "Short Circuit"
+    },
+    {
+      "name": "Daytona International Speedway",
+      "layout": "Tri-oval Circuit"
+    },
+    {
+      "name": "Dubai Circuit",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Dubai Circuit",
+      "layout": "City Circuit"
+    },
+    {
+      "name": "Dubai Circuit",
+      "layout": "Mountain Circuit"
+    },
+    {
+      "name": "Dubai Circuit",
+      "layout": "City Circuit Alt"
+    },
+    {
+      "name": "Dubai Circuit",
+      "layout": "Full Circuit (Reverse)"
+    },
+    {
+      "name": "Dubai Circuit",
+      "layout": "City Circuit (Reverse)"
+    },
+    {
+      "name": "Dubai Circuit",
+      "layout": "Mountain Circuit (Reverse)"
+    },
+    {
+      "name": "Dubai Circuit",
+      "layout": "City Circuit Alt (Reverse)"
+    },
+    {
+      "name": "Hockenheimring",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Hockenheimring",
+      "layout": "National Circuit"
+    },
+    {
+      "name": "Hockenheimring",
+      "layout": "Short Circuit"
+    },
+    {
+      "name": "Homestead-Miami Speedway",
+      "layout": "Speedway"
+    },
+    {
+      "name": "Homestead-Miami Speedway",
+      "layout": "Road Course"
+    },
+    {
+      "name": "Homestead-Miami Speedway",
+      "layout": "Mini Circuit"
+    },
+    {
+      "name": "Homestead-Miami Speedway",
+      "layout": "Super-Mini Circuit"
+    },
+    {
+      "name": "Homestead-Miami Speedway",
+      "layout": "Speedway Alt"
+    },
+    {
+      "name": "Homestead-Miami Speedway",
+      "layout": "Road Course Alt"
+    },
+    {
+      "name": "Indianapolis Motor Speedway",
+      "layout": "Grand Prix Circuit"
+    },
+    {
+      "name": "Indianapolis Motor Speedway",
+      "layout": "The Brickyard Speedway"
+    },
+    {
+      "name": "Indianapolis Motor Speedway",
+      "layout": "Grand Prix Circuit - Classic"
+    },
+    {
+      "name": "Indianapolis Motor Speedway",
+      "layout": "Grand Prix Circuit - Alt"
+    },
+    {
+      "name": "Le Mans Circuit de la Sarthe",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Le Mans Circuit de la Sarthe",
+      "layout": "Bugatti Circuit"
+    },
+    {
+      "name": "Le Mans Circuit de la Sarthe",
+      "layout": "Old Mulsanne Circuit"
+    },
+    {
+      "name": "Lime Rock Park",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Lime Rock Park",
+      "layout": "West Chicane"
+    },
+    {
+      "name": "Lime Rock Park",
+      "layout": "South Chicane"
+    },
+    {
+      "name": "Lime Rock Park",
+      "layout": "Full Circuit Alt"
+    },
+    {
+      "name": "Long Beach",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Long Beach",
+      "layout": "East Route"
+    },
+    {
+      "name": "Long Beach",
+      "layout": "West Route"
+    },
+    {
+      "name": "Maple Valley Raceway",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Maple Valley Raceway",
+      "layout": "Short Circuit"
+    },
+    {
+      "name": "Maple Valley Raceway",
+      "layout": "Full Circuit (Reverse)"
+    },
+    {
+      "name": "Maple Valley Raceway",
+      "layout": "Short Circuit (Reverse)"
+    },
+    {
+      "name": "Mazda Raceway Laguna Seca",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Mount Panorama Circuit",
+      "layout": "Bathurst Circuit"
+    },
+    {
+      "name": "Mugello Autodromo Internazionale",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Mugello Autodromo Internazionale",
+      "layout": "Club Circuit"
+    },
+    {
+      "name": "Nürburgring",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Nürburgring",
+      "layout": "Nordschleife"
+    },
+    {
+      "name": "Nürburgring",
+      "layout": "GP Circuit"
+    },
+    {
+      "name": "Prague",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Prague",
+      "layout": "Short"
+    },
+    {
+      "name": "Prague",
+      "layout": "Full Circuit (Reverse)"
+    },
+    {
+      "name": "Prague",
+      "layout": "Short (Reverse)"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "layout": "National Circuit"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "layout": "Coast Loop"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "layout": "Mountain Circuit"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "layout": "Mini Circuit"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "layout": "Full Circuit (Reverse)"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "layout": "National Circuit (Reverse)"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "layout": "Coast Loop (Reverse)"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "layout": "Mountain Circuit (Reverse)"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "layout": "Mini Circuit (Reverse)"
+    },
+    {
+      "name": "Road America",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Road America",
+      "layout": "East Route"
+    },
+    {
+      "name": "Road America",
+      "layout": "West Route"
+    },
+    {
+      "name": "Road America",
+      "layout": "Full Circuit Alt"
+    },
+    {
+      "name": "Road America",
+      "layout": "West Route Alt"
+    },
+    {
+      "name": "Road Atlanta",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Road Atlanta",
+      "layout": "Club Circuit"
+    },
+    {
+      "name": "Sebring International Raceway",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Sebring International Raceway",
+      "layout": "Short Circuit"
+    },
+    {
+      "name": "Sebring International Raceway",
+      "layout": "Club Circuit"
+    },
+    {
+      "name": "Silverstone Racing Circuit",
+      "layout": "Grand Prix Circuit"
+    },
+    {
+      "name": "Silverstone Racing Circuit",
+      "layout": "International Circuit"
+    },
+    {
+      "name": "Silverstone Racing Circuit",
+      "layout": "National Circuit"
+    },
+    {
+      "name": "Sonoma Raceway",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Sonoma Raceway",
+      "layout": "Grand Prix Circuit"
+    },
+    {
+      "name": "Sonoma Raceway",
+      "layout": "Short Circuit"
+    },
+    {
+      "name": "Suzuka Circuit",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Suzuka Circuit",
+      "layout": "East Circuit"
+    },
+    {
+      "name": "Suzuka Circuit",
+      "layout": "West Circuit"
+    },
+    {
+      "name": "Suzuka Circuit",
+      "layout": "Full Circuit Alt"
+    },
+    {
+      "name": "Suzuka Circuit",
+      "layout": "West Circuit Alt"
+    },
+    {
+      "name": "Test Track Airfield",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Top Gear Test Track",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Top Gear Test Track",
+      "layout": "East Circuit"
+    },
+    {
+      "name": "Top Gear Test Track",
+      "layout": "West Circuit"
+    },
+    {
+      "name": "Top Gear Test Track",
+      "layout": "Outer Loop"
+    },
+    {
+      "name": "Top Gear Test Track",
+      "layout": "East Circuit (Reverse)"
+    },
+    {
+      "name": "Top Gear Test Track",
+      "layout": "West Circuit (Reverse)"
+    },
+    {
+      "name": "Top Gear Test Track",
+      "layout": "Outer Loop (Reverse)"
+    },
+    {
+      "name": "Virginia International Raceway",
+      "layout": "Full"
+    },
+    {
+      "name": "Virginia International Raceway",
+      "layout": "North"
+    },
+    {
+      "name": "Virginia International Raceway",
+      "layout": "South"
+    },
+    {
+      "name": "Virginia International Raceway",
+      "layout": "Patriot"
+    },
+    {
+      "name": "Virginia International Raceway",
+      "layout": "Patriot Alt"
+    },
+    {
+      "name": "Virginia International Raceway",
+      "layout": "Grand West"
+    },
+    {
+      "name": "Virginia International Raceway",
+      "layout": "Grand East"
+    },
+    {
+      "name": "Watkins Glen International",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Watkins Glen International",
+      "layout": "Short Circuit"
+    },
+    {
+      "name": "Watkins Glen International",
+      "layout": "Full Circuit Alt"
+    },
+    {
+      "name": "Watkins Glen International",
+      "layout": "Short Circuit Alt"
+    },
+    {
+      "name": "Yas Marina Circuit",
+      "layout": "Full Circuit"
+    },
+    {
+      "name": "Yas Marina Circuit",
+      "layout": "North Circuit"
+    },
+    {
+      "name": "Yas Marina Circuit",
+      "layout": "South Circuit"
+    },
+    {
+      "name": "Yas Marina Circuit",
+      "layout": "North Corkscrew"
+    },
+    {
+      "name": "Yas Marina Circuit",
+      "layout": "Corkscrew"
+    }
+  ]
+}

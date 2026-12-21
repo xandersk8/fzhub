@@ -8,10 +8,10 @@ import { useLanguage } from '@/components/LanguageContext';
 
 export default function RegisterLapPage() {
     const { t } = useLanguage();
-    const [games, setGames] = useState([]);
-    const [tracks, setTracks] = useState([]);
-    const [cars, setCars] = useState([]);
-    const [classes, setClasses] = useState([]);
+    const [games, setGames] = useState<any[]>([]);
+    const [tracks, setTracks] = useState<any[]>([]);
+    const [cars, setCars] = useState<any[]>([]);
+    const [classes, setClasses] = useState<any[]>([]);
 
     const [formData, setFormData] = useState({
         game_id: '',
@@ -31,9 +31,23 @@ export default function RegisterLapPage() {
     const [carSearch, setCarSearch] = useState('');
     const [trackSearch, setTrackSearch] = useState('');
     const [error, setError] = useState('');
+    const [ocrCandidates, setOcrCandidates] = useState<any[]>([]);
+    const [showOcrCandidates, setShowOcrCandidates] = useState(false);
     const [loading, setLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const router = useRouter();
+
+    const fillTimeFromCandidate = (c: any) => {
+        setFormData(prev => ({
+            ...prev,
+            lap_time_min: c.min.toString(),
+            lap_time_sec: c.sec.toString().padStart(2, '0'),
+            lap_time_ms: c.ms.toString().padStart(3, '0')
+        }));
+        setShowOcrCandidates(false);
+        setOcrCandidates([]);
+        toast.success(`Tempo ${c.label} preenchido`);
+    };
 
     useEffect(() => {
         async function loadInitialData() {
@@ -190,7 +204,6 @@ export default function RegisterLapPage() {
                                             {tracks.filter((t: any) => `${t.name} ${t.layout}`.toLowerCase().includes(trackSearch.toLowerCase())).map((t: any) => <option key={t.id} value={t.id}>{t.name} ({t.layout})</option>)}
                                         </select>
 
-                                        {/* Track Map Preview */}
                                         {formData.track_id && tracks.find((t: any) => t.id.toString() === formData.track_id) && (
                                             <div style={{
                                                 width: '100px', height: '60px', borderRadius: '4px', border: '1px solid var(--border)',
@@ -279,48 +292,55 @@ export default function RegisterLapPage() {
                                                         const result = await res.json();
                                                         console.log("OCR Match Result:", result);
                                                         if (result.success) {
-                                                            setFormData(prev => {
-                                                                const newFormData = { ...prev };
-                                                                newFormData.lap_time_min = result.min.toString();
-                                                                newFormData.lap_time_sec = result.sec.toString().padStart(2, '0');
-                                                                newFormData.lap_time_ms = result.ms.toString().padStart(3, '0');
+                                                            const candidates = result.candidates || [];
+                                                            if (candidates && candidates.length > 1) {
+                                                                setOcrCandidates(candidates);
+                                                                setShowOcrCandidates(true);
+                                                                toast.success("AI: Varios tempos encontrados. Escolha o seu abaixo.", { id: loadingToast });
+                                                            } else if (candidates && candidates.length === 1) {
+                                                                const c = candidates[0];
+                                                                setFormData(prev => {
+                                                                    const newFormData = { ...prev };
+                                                                    newFormData.lap_time_min = c.min.toString();
+                                                                    newFormData.lap_time_sec = c.sec.toString().padStart(2, '0');
+                                                                    newFormData.lap_time_ms = c.ms.toString().padStart(3, '0');
 
-                                                                // Auto-select Class
-                                                                if (result.class_letter) {
-                                                                    console.log("Attempting class match for:", result.class_letter);
-                                                                    const matchedClass = classes.find((c: any) => c.name.trim().toLowerCase() === result.class_letter.trim().toLowerCase());
-                                                                    if (matchedClass) {
-                                                                        console.log("Matched Class:", matchedClass);
-                                                                        newFormData.class_id = (matchedClass as any).id.toString();
+                                                                    if (result.class_letter) {
+                                                                        console.log("Attempting class match for:", result.class_letter);
+                                                                        const matchedClass = classes.find((c: any) => c.name.trim().toLowerCase() === result.class_letter.trim().toLowerCase());
+                                                                        if (matchedClass) {
+                                                                            console.log("Matched Class:", matchedClass);
+                                                                            newFormData.class_id = (matchedClass as any).id.toString();
+                                                                        }
                                                                     }
-                                                                }
 
-                                                                // Auto-select Car (More precise match)
-                                                                if (result.car_name) {
-                                                                    console.log("Attempting car match for:", result.car_name);
-                                                                    const search = result.car_name.toLowerCase();
-                                                                    let matchedCar = cars.find((c: any) =>
-                                                                        search.includes(c.make.toLowerCase()) &&
-                                                                        search.includes(c.model.toLowerCase())
-                                                                    );
-
-                                                                    // Fallback if full match fails
-                                                                    if (!matchedCar) {
-                                                                        matchedCar = cars.find((c: any) =>
+                                                                    if (result.car_name) {
+                                                                        console.log("Attempting car match for:", result.car_name);
+                                                                        const search = result.car_name.toLowerCase();
+                                                                        let matchedCar = cars.find((c: any) =>
+                                                                            search.includes(c.make.toLowerCase()) &&
                                                                             search.includes(c.model.toLowerCase())
                                                                         );
+
+                                                                        if (!matchedCar) {
+                                                                            matchedCar = cars.find((c: any) =>
+                                                                                search.includes(c.model.toLowerCase())
+                                                                            );
+                                                                        }
+
+                                                                        if (matchedCar) {
+                                                                            console.log("Matched Car:", matchedCar);
+                                                                            newFormData.car_id = (matchedCar as any).id.toString();
+                                                                        }
                                                                     }
 
-                                                                    if (matchedCar) {
-                                                                        console.log("Matched Car:", matchedCar);
-                                                                        newFormData.car_id = (matchedCar as any).id.toString();
-                                                                    }
-                                                                }
-
-                                                                newFormData.notes = result.notes || `[AI OCR] Extraído: ${result.car_name || ''} em ${result.min}:${result.sec}.${result.ms}`;
-                                                                return newFormData;
-                                                            });
-                                                            toast.success("AI: Telemetria extraída com sucesso!", { id: loadingToast });
+                                                                    newFormData.notes = result.notes || `[AI OCR] Extraído: ${result.car_name || ''} em ${c.min}:${c.sec}.${c.ms}`;
+                                                                    return newFormData;
+                                                                });
+                                                                toast.success("AI: Telemetria extraída com sucesso!", { id: loadingToast });
+                                                            } else {
+                                                                toast.error("AI: Nao consegui ler nenhum tempo na imagem.", { id: loadingToast, duration: 6000 });
+                                                            }
                                                         } else {
                                                             const errMsg = result.help
                                                                 ? `AI: ${result.error} Clique para ajuda.`
@@ -372,6 +392,23 @@ export default function RegisterLapPage() {
                                         .
                                         <input type="number" placeholder="Ms" value={formData.lap_time_ms} onChange={(e) => setFormData({ ...formData, lap_time_ms: e.target.value })} style={{ width: '100%', padding: '0.8rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px', textAlign: 'center', fontSize: '1.2rem' }} required />
                                     </div>
+                                    {showOcrCandidates && ocrCandidates.length > 1 && (
+                                        <div style={{ marginTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                                            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '0.2rem' }}>Escolha o seu tempo:</span>
+                                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                                                {ocrCandidates.map((c, i) => (
+                                                    <button
+                                                        key={i}
+                                                        type="button"
+                                                        onClick={() => fillTimeFromCandidate(c)}
+                                                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.85rem', background: 'var(--surface-alt)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '4px', cursor: 'pointer' }}
+                                                    >
+                                                        {c.label}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.75rem', fontWeight: 700 }}>{t('reg_label_notes')}</label>

@@ -42,18 +42,43 @@ async def extract_lap_time(
     db: Session = Depends(database.get_db),
     current_user: models.User = Depends(auth.get_current_user)
 ):
-    from PIL import Image
+    from PIL import Image, ImageOps, ImageFilter
     import pytesseract
     import io
     import re
-    
+    import logging
+
+    logger = logging.getLogger("fzhub.laps")
+
+    TIME_RE = re.compile(r'(\d{1,2})[:;](\d{2})[.,](\d{3})')
+
+    def extract_times(text):
+        """Extrai todos os tempos M:SS.mmm distintos (sec < 60), ordem de aparicao."""
+        found = []
+        seen = set()
+        for m in TIME_RE.finditer(text):
+            min_v, sec_v, ms_v = m.group(1), m.group(2), m.group(3)
+            if int(sec_v) >= 60:
+                continue
+            key = (int(min_v), int(sec_v), int(ms_v))
+            if key in seen:
+                continue
+            seen.add(key)
+            found.append({
+                "min": min_v,
+                "sec": sec_v,
+                "ms": ms_v,
+                "label": f"{min_v}:{sec_v}.{ms_v}"
+            })
+        return found
+
     # Common Tesseract paths on Windows
     possible_paths = [
         r'C:\Program Files\Tesseract-OCR\tesseract.exe',
         r'C:\Program Files (x86)\Tesseract-OCR\tesseract.exe',
         os.path.expanduser(r'~\AppData\Local\Tesseract-OCR\tesseract.exe')
     ]
-    
+
     found_tesseract = False
     for path in possible_paths:
         if os.path.exists(path):
@@ -75,50 +100,99 @@ async def extract_lap_time(
             return {"success": False, "error": "Tesseract não encontrado."}
 
         content = await file.read()
-        image = Image.open(io.BytesIO(content))
-        text = pytesseract.image_to_string(image)
-        lines = text.split('\n')
-        print(f"DEBUG OCR RAW: {text}")
+        image = Image.open(io.BytesIO(content)).convert("RGB")
 
+        # Monta lista de imagens para OCR: original + pre-processada
+        ocr_images = [image]
+        try:
+            proc = ImageOps.grayscale(image)
+            w, h = proc.size
+            scale = max(2.0, 1600.0 / w) if w < 1600 else 1.0
+            if scale > 1.0:
+                try:
+                    resample = Image.Resampling.LANCZOS
+                except AttributeError:
+                    resample = Image.LANCZOS
+                proc = proc.resize((int(w * scale), int(h * scale)), resample)
+            proc = ImageOps.autocontrast(proc)
+            proc = proc.filter(ImageFilter.SHARPEN)
+            ocr_images.append(proc)
+        except Exception:
+            pass
+
+        # OCR na imagem original e pre-processada, com e sem --psm 6
+        text_parts = []
+        for img in ocr_images:
+            for config in ("", "--psm 6"):
+                try:
+                    t = pytesseract.image_to_string(img, config=config)
+                    if t and t.strip():
+                        text_parts.append(t)
+                except Exception:
+                    pass
+        full_text = "\n".join(text_parts)
+        logger.debug("OCR concluido (tamanho do texto: %d chars)", len(full_text))
+
+        # Coleta todos os candidatos de tempo, sem duplicados
+        candidates = []
+        seen = set()
+        for part in text_parts:
+            for c in extract_times(part):
+                key = (int(c["min"]), int(c["sec"]), int(c["ms"]))
+                if key in seen:
+                    continue
+                seen.add(key)
+                candidates.append(c)
+
+        # Nenhum tempo encontrado: falha clara, nunca retorna 0:00.000 como sucesso
+        if not candidates:
+            logger.warning("OCR nao encontrou nenhum tempo na imagem")
+            return {
+                "success": False,
+                "error": "Nao consegui ler nenhum tempo nessa imagem. Tente uma captura maior/mais nitida ou preencha manualmente.",
+                "candidates": []
+            }
+
+        first = candidates[0]
         result_data = {
             "success": True,
-            "min": "0", "sec": "00", "ms": "000",
+            "min": first["min"],
+            "sec": first["sec"],
+            "ms": first["ms"],
+            "candidates": candidates,
             "car_name": None,
             "class_letter": None,
             "notes": ""
         }
 
-        # 1. Look for Lap Time (M:SS.ms)
-        time_match = re.search(r'(\d{1,2})[:;](\d{2})[.,](\d{3})', text) # Use [:;] as OCR sometimes misreads : as ;
-        if time_match:
-            result_data["min"] = time_match.group(1)
-            result_data["sec"] = time_match.group(2)
-            result_data["ms"] = time_match.group(3)
+        lines = full_text.split('\n')
 
         # 2. Look for Class (F, E, D, C, B, A, S, R3, R2, R1)
         # Looking for FM4 style: [A] 598
-        class_match = re.search(r'\b([A-S]|R[1-3])\s?\d{2,3}\b', text)
+        class_match = re.search(r'\b([A-S]|R[1-3])\s?\d{2,3}\b', full_text)
         if class_match:
             result_data["class_letter"] = class_match.group(1)
 
         # 3. Look for Car Name on the same line as "User" or the Time
+        time_match = TIME_RE.search(full_text)
         for line in lines:
             line_clean = line.strip()
-            if not line_clean: continue
-            
+            if not line_clean:
+                continue
+
             # If the user row is found (User or the exact time)
             if "User" in line_clean or (time_match and time_match.group(0) in line_clean):
                 # FM4 Leaderboard order: Rank | Driver | Class | Car | Best Lap | Total
                 # Example: 1st | User | A 598 | Ferrari F430 | 01:27.202
-                
+
                 # Cleanup the line to find car
                 temp = line_clean
-                temp = re.sub(r'(\d{1,2})[:;](\d{2})[.,](\d{3})', '', temp) # remove time
-                temp = re.sub(r'\b([A-S]|R[1-3])\s?\d{2,3}\b', '', temp) # remove class/PI
-                temp = re.sub(r'Rank|Driver|Class|Car|Best Lap|Total', '', temp, flags=re.I) # remove headers
-                temp = re.sub(r'1st|2nd|3rd|\d+th|User', '', temp, flags=re.I) # remove rank/pos
-                temp = re.sub(r'[|:;]', ' ', temp) # remove separators
-                
+                temp = re.sub(r'(\d{1,2})[:;](\d{2})[.,](\d{3})', '', temp)  # remove time
+                temp = re.sub(r'\b([A-S]|R[1-3])\s?\d{2,3}\b', '', temp)  # remove class/PI
+                temp = re.sub(r'Rank|Driver|Class|Car|Best Lap|Total', '', temp, flags=re.I)  # remove headers
+                temp = re.sub(r'1st|2nd|3rd|\d+th|User', '', temp, flags=re.I)  # remove rank/pos
+                temp = re.sub(r'[|:;]', ' ', temp)  # remove separators
+
                 car_candidate = temp.strip()
                 if len(car_candidate) > 2:
                     result_data["car_name"] = car_candidate
@@ -126,6 +200,7 @@ async def extract_lap_time(
 
         return result_data
     except Exception as e:
+        logger.exception("Erro no endpoint /ocr")
         return {"success": False, "error": str(e)}
 
 @router.post("/", response_model=schemas.Lap)

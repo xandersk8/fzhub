@@ -28,6 +28,16 @@ def _load_fm6_catalog():
     return _load_catalog("fm6.json")
 
 
+def _load_fm7_catalog():
+    """Catálogo completo do FM7 (carros e pistas) em app/data/fm7.json."""
+    return _load_catalog("fm7.json")
+
+
+def _load_fm5_catalog():
+    """Catálogo completo do FM5 (carros e pistas) em app/data/fm5.json."""
+    return _load_catalog("fm5.json")
+
+
 def seed_data():
     db = SessionLocal()
 
@@ -110,8 +120,6 @@ def seed_data():
 
     # Add iconic tracks for other games
     other_tracks = [
-        ("Yas Marina", "Full", f5.id),
-        ("Prague", "Full", f5.id),
         ("Watkins Glen", "Full Circuit", f7.id),
         ("Dubai Autodrome", "Full", f7.id),
         ("Byron Bay", "Goliath", fh3.id),
@@ -193,6 +201,100 @@ def seed_data():
         # Remove carros antigos do seed enxuto quando nada referencia o carro.
         catalog_cars = set(fm6_cars)
         for car in db.query(models.Car).filter(models.Car.game_id == f6.id).all():
+            if (car.make, car.model) in catalog_cars:
+                continue
+            referenced = (
+                db.query(models.Lap).filter(models.Lap.car_id == car.id).first()
+                or db.query(models.GarageItem).filter(models.GarageItem.car_id == car.id).first()
+            )
+            if not referenced:
+                db.delete(car)
+        db.commit()
+
+    # Catálogo completo do FM7
+    fm7_cars, fm7_tracks = _load_fm7_catalog()
+
+    if fm7_tracks:
+        existing = {
+            (t.name, t.layout)
+            for t in db.query(models.Track).filter(models.Track.game_id == f7.id).all()
+        }
+        for name, layout in sorted(set(fm7_tracks)):
+            if (name, layout) not in existing:
+                db.add(models.Track(name=name, layout=layout, game_id=f7.id))
+        db.commit()
+
+        catalog_tracks = set(fm7_tracks)
+        for track in db.query(models.Track).filter(models.Track.game_id == f7.id).all():
+            if (track.name, track.layout) in catalog_tracks:
+                continue
+            referenced = (
+                db.query(models.Lap).filter(models.Lap.track_id == track.id).first()
+                or db.query(models.Event).filter(models.Event.track_id == track.id).first()
+            )
+            if not referenced:
+                db.delete(track)
+        db.commit()
+
+    if fm7_cars:
+        existing = {
+            (c.make, c.model)
+            for c in db.query(models.Car).filter(models.Car.game_id == f7.id).all()
+        }
+        for make, model in sorted(set(fm7_cars)):
+            if (make, model) not in existing:
+                db.add(models.Car(make=make, model=model, game_id=f7.id))
+        db.commit()
+
+        catalog_cars = set(fm7_cars)
+        for car in db.query(models.Car).filter(models.Car.game_id == f7.id).all():
+            if (car.make, car.model) in catalog_cars:
+                continue
+            referenced = (
+                db.query(models.Lap).filter(models.Lap.car_id == car.id).first()
+                or db.query(models.GarageItem).filter(models.GarageItem.car_id == car.id).first()
+            )
+            if not referenced:
+                db.delete(car)
+        db.commit()
+
+    # Catálogo completo do FM5
+    fm5_cars, fm5_tracks = _load_fm5_catalog()
+
+    if fm5_tracks:
+        existing = {
+            (t.name, t.layout)
+            for t in db.query(models.Track).filter(models.Track.game_id == f5.id).all()
+        }
+        for name, layout in sorted(set(fm5_tracks)):
+            if (name, layout) not in existing:
+                db.add(models.Track(name=name, layout=layout, game_id=f5.id))
+        db.commit()
+
+        catalog_tracks = set(fm5_tracks)
+        for track in db.query(models.Track).filter(models.Track.game_id == f5.id).all():
+            if (track.name, track.layout) in catalog_tracks:
+                continue
+            referenced = (
+                db.query(models.Lap).filter(models.Lap.track_id == track.id).first()
+                or db.query(models.Event).filter(models.Event.track_id == track.id).first()
+            )
+            if not referenced:
+                db.delete(track)
+        db.commit()
+
+    if fm5_cars:
+        existing = {
+            (c.make, c.model)
+            for c in db.query(models.Car).filter(models.Car.game_id == f5.id).all()
+        }
+        for make, model in sorted(set(fm5_cars)):
+            if (make, model) not in existing:
+                db.add(models.Car(make=make, model=model, game_id=f5.id))
+        db.commit()
+
+        catalog_cars = set(fm5_cars)
+        for car in db.query(models.Car).filter(models.Car.game_id == f5.id).all():
             if (car.make, car.model) in catalog_cars:
                 continue
             referenced = (
